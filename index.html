@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Teaching English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing Style Palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --primary-container-soft: #f5e6c4;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #2b6e52;
+      --positive-soft: #eaf4ef;
+      --warning: #d99000;
+      --warning-soft: #fdf5df;
+      --focus: #1f4e5f;
+
+      /* Fonts (User Requested: Cairo for Arabic, Georgia for English) */
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Georgia', 'Times New Roman', serif;
+      --font-headline: 'Cairo', 'Georgia', serif;
+      --font-body: 'Cairo', 'Georgia', sans-serif;
+      --font-label: 'Geist Mono', 'Cairo', monospace;
+
+      /* Shape & Style Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 10px rgba(23, 24, 26, 0.04);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.4rem + 2.5vw, 3.15rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Language Mode Rules */
+    .lang-ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .lang-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    body[data-lang-mode="ar"] .lang-en { display: none !important; }
+    body[data-lang-mode="en"] .lang-ar { display: none !important; }
+    body[data-lang-mode="en"] .main-shell {
+      direction: ltr;
+      text-align: left;
+    }
+    body[data-lang-mode="ar"] .main-shell {
+      direction: rtl;
+      text-align: right;
+    }
+    body[data-lang-mode="both"] .main-shell {
+      direction: rtl;
+      text-align: right;
+    }
+    body[data-lang-mode="en"] .lang-en {
+      text-align: left;
+    }
+    body[data-lang-mode="both"] .lang-en-block {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+    }
+    body[data-lang-mode="ar"] .bilingual-grid,
+    body[data-lang-mode="en"] .bilingual-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Main Container */
+    .main-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+    .main-shell * { min-width: 0; }
+
+    /* Header & Dossier Bar */
+    .site-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--card-shadow);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .header-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-title .lang-en {
+      display: block;
+      font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      letter-spacing: var(--heading-tracking);
+    }
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.5;
+    }
+    .hero-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+      font-size: 0.98rem;
+    }
+
+    /* Language Switcher & Action Bar */
+    .control-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lang-btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .lang-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .lang-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--rounded);
+    }
+    .btn-secondary, .btn-primary {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+
+    /* Study Map / Quick Jump Bar */
+    .study-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .map-link {
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .map-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .map-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .map-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    .study-section {
+      margin-bottom: var(--space-2xl);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      margin-bottom: var(--space-lg);
+    }
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .section-heading .lang-en {
+      display: block;
+      font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.5rem);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: 0.2rem;
+    }
+    .section-standfirst {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      font-size: 1rem;
+    }
+    .mark-read-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .mark-read-btn.done {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Cards & Bilingual Layouts */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .figure-card.accent-top {
+      border-top: 3px solid var(--secondary);
+    }
+    .figure-card.gold-top {
+      border-top: 3px solid var(--primary-container);
+    }
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .bilingual-pane {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .pane-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+    .pane-tag.ar-tag {
+      background: var(--primary-container-soft);
+      color: var(--tertiary);
+    }
+    .pane-tag.en-tag {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .card-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--card-shadow);
+      margin-top: var(--space-md);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.95rem;
+    }
+    .briefing-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      text-align: start;
+      vertical-align: bottom;
+    }
+    .briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .briefing-table tbody tr:hover {
+      background: var(--background);
+    }
+    .cell-ar {
+      display: block;
+      font-family: var(--font-ar);
+      color: var(--on-surface);
+    }
+    .cell-en {
+      display: block;
+      font-family: var(--font-en);
+      color: var(--on-surface-variant);
+      direction: ltr;
+      text-align: left;
+      margin-top: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.92rem;
+    }
+    body[data-lang-mode="ar"] .cell-en,
+    body[data-lang-mode="en"] .cell-ar {
+      display: none !important;
+    }
+    body[data-lang-mode="en"] .cell-en {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .col-num {
+      width: 56px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .col-point {
+      width: 190px;
+      font-weight: 700;
+    }
+    .highlight-row {
+      background: var(--warning-soft);
+    }
+
+    /* Aside / Callout Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .aside-title {
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Scenario Simulator (EFL vs ESL) */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .scenario-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover { background: var(--surface-container); }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .scenario-result {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .badge-efl {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.8rem;
+    }
+    .badge-esl {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.8rem;
+    }
+    .meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.gold { background: var(--data-2); }
+    .meter-fill.green { background: var(--data-3); }
+
+    /* SVG Diagrams Styling */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .svg-diagram {
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive 4-Step Cycle */
+    .cycle-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .cycle-svg-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .cycle-svg-btn:hover { opacity: 0.88; }
+    .cycle-node-rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2;
+      rx: 6;
+    }
+    .cycle-svg-btn.active .cycle-node-rect {
+      fill: var(--primary);
+      stroke: var(--primary-container);
+      stroke-width: 3;
+    }
+    .cycle-node-title {
+      fill: var(--on-surface);
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .cycle-node-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-en);
+      font-size: 11px;
+    }
+    .cycle-svg-btn.active .cycle-node-title { fill: var(--on-primary); }
+    .cycle-svg-btn.active .cycle-node-sub { fill: var(--primary-container); }
+
+    .cycle-step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .cycle-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .cycle-tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+    .cycle-detail-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 300px;
+    }
+    .substep-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Arcario Sequence Cards */
+    .arcario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .arcario-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .arcario-step.active-ex {
+      background: var(--warning-soft);
+      border-top-color: var(--primary-container);
+    }
+
+    /* 7 Factors Checklist */
+    .factor-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .factor-check-row:hover { background: var(--surface-container); }
+    .factor-check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-shadow);
+    }
+    .quiz-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stat-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .stat-val {
+      font-family: var(--font-label);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1 1 200px;
+    }
+    .filter-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .filter-select {
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .q-card.correct { border-inline-start: 4px solid var(--positive); }
+    .q-card.incorrect { border-inline-start: 4px solid var(--error); }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .q-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .q-prompt {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      text-align: start;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .opt-btn.selected-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .opt-btn.selected-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-btn.reveal-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .blank-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .blank-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1 1 240px;
+    }
+    .blank-input-wrap label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .blank-input {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      direction: ltr;
+    }
+    .q-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .q-feedback.ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .q-feedback.bad {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 860px) {
+      .header-hero,
+      .scenario-result,
+      .cycle-layout,
+      .bilingual-grid,
+      .arcario-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .main-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-2xl);
+      }
+      .site-header, .quiz-shell, .figure-card, .interactive-panel {
+        padding: var(--space-md);
+      }
+      .lang-btn-group {
+        grid-template-columns: 1fr;
+      }
+      .cycle-step-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Print Friendly Rules */
+    @media print {
+      body { background: var(--surface-container-low); }
+      .main-shell { max-width: 100%; padding: 0; }
+      .control-panel, .study-map, .mark-read-btn, .quiz-filters, #quiz-reset-btn, .scenario-chips { display: none !important; }
+      .site-header, .figure-card, .table-wrap, .diagram-box, .q-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .study-section { margin-bottom: var(--space-lg); }
+      .briefing-table tr { break-inside: avoid; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-lang-mode="both">
+  <div class="main-shell">
+
+    <!-- HEADER & LANGUAGE CUSTOMIZATION -->
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">DOSSIER · EFL / ESL</span>
+          <span class="dossier-meta">TEACHER SELF-DEVELOPMENT · MODULES 01–06</span>
+        </div>
+        <span class="dossier-meta" id="header-mode-readout">MODE: BILINGUAL (AR + EN)</span>
+      </div>
+
+      <div class="header-hero">
+        <div>
+          <h1 class="hero-title">
+            <span class="lang-ar">تطوير المعلم الذاتي واستكشاف التدريس</span>
+            <span class="lang-en">The Self-Developed Language Teacher &amp; Ways to Explore Teaching</span>
+          </h1>
+          <p class="hero-standfirst">
+            <span class="lang-ar">دليل تفاعلي متكامل يغطي الفروق بين <bdi dir="ltr">EFL</bdi> و<bdi dir="ltr">ESL</bdi>، طرق استكشاف التدريس، دورة التأمل ذات الخطوات الأربع، حالة يوشي وكاثي، والعوامل السبعة للتطوير المهني.</span>
+            <span class="lang-en lang-en-block">An interactive bilingual study dossier covering EFL vs. ESL settings, ways to explore teaching, the 4-step reflective cycle, the Yoshi &amp; Kathy case study, and the seven factors of self-development.</span>
+          </p>
+          <p class="hero-desc">
+            <span class="lang-ar">استخدم أزرار اللغة المجاورة لتخصيص العرض (عربي فقط، إنجليزي فقط، أو ثنائي اللغة للمقارنة والمراجعة)، وتفاعل مع المخططات والاختبار الشامل في نهاية الصفحة.</span>
+            <span class="lang-en lang-en-block">Use the language mode buttons to switch between Arabic-only, English-only, or side-by-side bilingual study, explore interactive diagrams, and test your mastery with the built-in quiz.</span>
+          </p>
+        </div>
+
+        <!-- 3 Language Customization Buttons + Utility Controls -->
+        <div class="control-panel" aria-label="Language and study controls">
+          <div class="control-label">
+            <span class="lang-ar">تخصيص لغة العرض (3 خيارات)</span>
+            <span class="lang-en">Display Language Mode</span>
+          </div>
+          <div class="lang-btn-group" role="group" aria-label="Language customization buttons">
+            <button type="button" id="btn-lang-ar" class="lang-btn" onclick="setLangMode('ar')">عربي فقط</button>
+            <button type="button" id="btn-lang-en" class="lang-btn" onclick="setLangMode('en')">إنجليزي فقط</button>
+            <button type="button" id="btn-lang-both" class="lang-btn active" onclick="setLangMode('both')">عربي وإنجليزي</button>
+          </div>
+          <div class="utility-row">
+            <span class="progress-pill" id="study-progress-pill">
+              <span class="lang-ar">الإنجاز: <span id="read-count-ar">0</span> / 5 وحدات</span>
+              <span class="lang-en">Progress: <span id="read-count-en">0</span> / 5 units</span>
+            </span>
+            <button type="button" class="btn-secondary" onclick="printStudyGuide()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span class="lang-ar">طباعة / حفظ PDF</span>
+              <span class="lang-en">Print / PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sequential Study Map -->
+      <nav class="study-map" aria-label="Sequential module map">
+        <a href="#sec-efl-esl" class="map-link">
+          <span class="map-num">01 · CONTEXT</span>
+          <span class="map-title lang-ar">الفرق بين <bdi dir="ltr">EFL</bdi> و<bdi dir="ltr">ESL</bdi></span>
+          <span class="map-title lang-en">EFL vs. ESL Comparison</span>
+        </a>
+        <a href="#sec-ways" class="map-link">
+          <span class="map-num">02 · METHODS</span>
+          <span class="map-title lang-ar">طرق استكشاف التدريس</span>
+          <span class="map-title lang-en">Ways to Explore Teaching</span>
+        </a>
+        <a href="#sec-cycle" class="map-link">
+          <span class="map-num">03 · REFLECTION</span>
+          <span class="map-title lang-ar">الدورة الرباعية والملاحظة والحوار</span>
+          <span class="map-title lang-en">4-Step Cycle &amp; Observation</span>
+        </a>
+        <a href="#sec-yoshi-kathy" class="map-link">
+          <span class="map-num">04 · CASE STUDY</span>
+          <span class="map-title lang-ar">مقارنة يوشي وكاثي</span>
+          <span class="map-title lang-en">Yoshi vs. Kathy Case</span>
+        </a>
+        <a href="#sec-factors" class="map-link">
+          <span class="map-num">05 · PRINCIPLES</span>
+          <span class="map-title lang-ar">العوامل السبعة للتطوير الذاتي</span>
+          <span class="map-title lang-en">7 Self-Development Factors</span>
+        </a>
+        <a href="#sec-quiz" class="map-link">
+          <span class="map-num">06 · ASSESSMENT</span>
+          <span class="map-title lang-ar">الاختبار التفاعلي الشامل</span>
+          <span class="map-title lang-en">Interactive Mastery Quiz</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 01: EFL VS ESL -->
+    <!-- ============================================================ -->
+    <section id="sec-efl-esl" class="study-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01</span>
+          <span class="dossier-meta">CHAPTER 3 · LANGUAGE TEACHING CONTEXTS</span>
+        </div>
+        <button type="button" id="mark-btn-m1" class="mark-read-btn" onclick="toggleModuleRead('m1')">
+          <span class="lang-ar">تحديد كمقروء</span>
+          <span class="lang-en">Mark as Reviewed</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-heading">
+          <span class="lang-ar">البيئة التعليمية تحدد أهداف المعلم: الفرق الجوهري بين <bdi dir="ltr">EFL</bdi> و<bdi dir="ltr">ESL</bdi></span>
+          <span class="lang-en">Context Shapes Pedagogy: Core Differences Between EFL and ESL</span>
+        </h2>
+        <p class="section-standfirst">
+          <span class="lang-ar">تختلف طبيعة الطلاب وفرص الممارسة خارج الصف وأهداف التعلم جذرياً تبعاً لمكان تدريس اللغة الإنجليزية ودورها في المجتمع.</span>
+          <span class="lang-en lang-en-block">Learner populations, outside-class exposure, and instructional aims differ sharply depending on whether English is taught as a foreign or second language.</span>
+        </p>
+      </div>
+
+      <!-- Definitions Cards -->
+      <div class="card-grid">
+        <article class="figure-card gold-top">
+          <h3 class="card-title">
+            <span class="index-badge">EFL</span>
+            <span class="lang-ar">الإنجليزية كلغة أجنبية</span>
+            <span class="lang-en">English as a Foreign Language</span>
+          </h3>
+          <div class="bilingual-grid">
+            <div class="bilingual-pane lang-ar">
+              <span class="pane-tag ar-tag">التعريف بالعربية</span>
+              <p>هي اختصار لعبارة <bdi dir="ltr">English as a Foreign Language</bdi>، وتُدرَّس للأشخاص الذين يعيشون في أماكن لا تكون فيها الإنجليزية لغة أولى (أماً)، مثل <strong>إيطاليا والسعودية وفيتنام</strong>.</p>
+            </div>
+            <div class="bilingual-pane lang-en lang-en-block">
+              <span class="pane-tag en-tag">ENGLISH DEFINITION</span>
+              <p>Stands for <strong>English as a Foreign Language</strong>. It is taught to people living in places where English is <em>not</em> a first language, such as <strong>Italy, Saudi Arabia, and Vietnam</strong>.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="figure-card accent-top">
+          <h3 class="card-title">
+            <span class="index-badge">ESL</span>
+            <span class="lang-ar">الإنجليزية كلغة ثانية</span>
+            <span class="lang-en">English as a Second Language</span>
+          </h3>
+          <div class="bilingual-grid">
+            <div class="bilingual-pane lang-ar">
+              <span class="pane-tag ar-tag">التعريف بالعربية</span>
+              <p>هي اختصار لعبارة <bdi dir="ltr">English as a Second Language</bdi>. يدرسها متحدثون بلغات أخرى كلغة أولى (مثل الإسبانية والعربية والصينية والسواحيلية) ويعيشون في أماكن تُستعمل فيها الإنجليزية لغةً أولى، مثل <strong>أستراليا وكندا والمملكة المتحدة ونيوزيلندا والولايات المتحدة</strong>.</p>
+            </div>
+            <div class="bilingual-pane lang-en lang-en-block">
+              <span class="pane-tag en-tag">ENGLISH DEFINITION</span>
+              <p>Stands for <strong>English as a Second Language</strong>. Learners speak other first languages (such as Spanish, Arabic, Chinese, or Swahili) and live in places where English is the first/native language, such as <strong>Australia, Canada, the UK, New Zealand, and the US</strong>.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5-Point Comparison Table -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-point">
+                <span class="cell-ar">نقطة المقارنة</span>
+                <span class="cell-en">Comparison Point</span>
+              </th>
+              <th>
+                <span class="cell-ar"><bdi dir="ltr">EFL</bdi> — الإنجليزية كلغة أجنبية</span>
+                <span class="cell-en">EFL (English as a Foreign Language)</span>
+              </th>
+              <th>
+                <span class="cell-ar"><bdi dir="ltr">ESL</bdi> — الإنجليزية كلغة ثانية</span>
+                <span class="cell-en">ESL (English as a Second Language)</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-num">01</td>
+              <td class="col-point">
+                <span class="cell-ar">المكان</span>
+                <span class="cell-en">Setting</span>
+              </td>
+              <td>
+                <span class="cell-ar">أماكن لا تكون فيها الإنجليزية اللغة الأولى (الأم)، مثل إيطاليا والسعودية وفيتنام.</span>
+                <span class="cell-en">Places where English is not the first language (e.g., Italy, Saudi Arabia, Vietnam).</span>
+              </td>
+              <td>
+                <span class="cell-ar">أماكن تكون فيها الإنجليزية اللغة الأولى (الأم)، مثل أستراليا وكندا وبريطانيا ونيوزيلندا وأمريكا.</span>
+                <span class="cell-en">Places where English is the first/native language (e.g., Australia, Canada, UK, New Zealand, USA).</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">02</td>
+              <td class="col-point">
+                <span class="cell-ar">نوع الطلاب</span>
+                <span class="cell-en">Student Population</span>
+              </td>
+              <td>
+                <span class="cell-ar"><strong>غالباً متجانسون:</strong> طلاب من خلفية ثقافية ولغوية متشابهة (مثل الطلاب الكوريين أو الألمان أو المصريين).</span>
+                <span class="cell-en"><strong>Often homogeneous:</strong> students from a similar background (e.g., Korean, German, or Egyptian students).</span>
+              </td>
+              <td>
+                <span class="cell-ar"><strong>غير متجانسين:</strong> طلاب من دول كثيرة مختلفة في الصف نفسه (مثل إيطاليا واليابان وكوريا وتركيا).</span>
+                <span class="cell-en"><strong>Heterogeneous:</strong> students from many different countries in the same class (e.g., Italy, Japan, Korea, and Turkey).</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">03</td>
+              <td class="col-point">
+                <span class="cell-ar">فرص استعمال الإنجليزية خارج الصف</span>
+                <span class="cell-en">Outside-Class Opportunities</span>
+              </td>
+              <td>
+                <span class="cell-ar"><strong>قليلة:</strong> غالباً يكون الصف هو المكان الوحيد للتعرض للإنجليزية (رغم أن الإنترنت والتلفزيون الفضائي يغيّران ذلك تدريجياً).</span>
+                <span class="cell-en"><strong>Fewer chances:</strong> the classroom is often the main exposure, though the Internet and satellite TV are progressively changing this.</span>
+              </td>
+              <td>
+                <span class="cell-ar"><strong>كثيرة:</strong> يستطيع الطالب سماع الإنجليزية واستعمالها في مواقف يومية عديدة عند خروجه من الصف.</span>
+                <span class="cell-en"><strong>Many chances:</strong> students hear and use English in many everyday situations right outside the classroom.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">04</td>
+              <td class="col-point">
+                <span class="cell-ar">أهداف التعلم</span>
+                <span class="cell-en">Learning Aims</span>
+              </td>
+              <td>
+                <span class="cell-ar">اجتياز امتحانات القبول في اللغة الإنجليزية لدخول مدارس وجامعات جيدة، واستعمال الإنجليزية كلغة عالمية (على مستوى بسيط على الأقل).</span>
+                <span class="cell-en">Passing English entrance exams for good high schools/universities, and using English as a global language (at least at a basic level).</span>
+              </td>
+              <td>
+                <span class="cell-ar">استعمال الإنجليزية مثل الناطق الأصلي: القراءة والكتابة والتفاعل بالإنجليزية بحسب ما تقتضيه الثقافة.</span>
+                <span class="cell-en">Using English like a native speaker: reading, writing, and interacting according to cultural expectations.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">05</td>
+              <td class="col-point">
+                <span class="cell-ar">دور الإنجليزية في المجتمع</span>
+                <span class="cell-en">Role in Society</span>
+              </td>
+              <td>
+                <span class="cell-ar">الإنجليزية لغة أجنبية؛ ويركز التدريس غالباً على تحليل اللغة الإنجليزية وفهم قواعدها.</span>
+                <span class="cell-en">English is a foreign language; teaching focuses on analyzing and understanding English.</span>
+              </td>
+              <td>
+                <span class="cell-ar">الإنجليزية هي وسيلة التواصل الأساسية في المجتمع.</span>
+                <span class="cell-en">English is the medium of communication in society.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive EFL vs ESL Scenario Simulator -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">
+              <span class="index-badge">SIM</span>
+              <span class="lang-ar">مستكشف البيئات التفاعلي: اختر موقفاً صفياً لتحليل خصائصه</span>
+              <span class="lang-en">Interactive Setting Explorer: Select a Classroom Scenario</span>
+            </h3>
+          </div>
+          <span class="dossier-meta">LIVE DIAGNOSTIC</span>
+        </div>
+
+        <div class="scenario-chips" role="group" aria-label="EFL and ESL scenarios">
+          <button type="button" class="chip-btn active" id="scen-btn-0" onclick="selectScenario(0)">
+            <span class="lang-ar">السعودية (صف ثانوي)</span>
+            <span class="lang-en">Saudi Arabia (High School)</span>
+          </button>
+          <button type="button" class="chip-btn" id="scen-btn-1" onclick="selectScenario(1)">
+            <span class="lang-ar">أستراليا (صف متعدد الجنسيات)</span>
+            <span class="lang-en">Australia (Mixed-Origin Class)</span>
+          </button>
+          <button type="button" class="chip-btn" id="scen-btn-2" onclick="selectScenario(2)">
+            <span class="lang-ar">فيتنام (التعرض عبر الإنترنت)</span>
+            <span class="lang-en">Vietnam (Tech-Enhanced EFL)</span>
+          </button>
+          <button type="button" class="chip-btn" id="scen-btn-3" onclick="selectScenario(3)">
+            <span class="lang-ar">كندا / نيوزيلندا (انغماس مجتمعي)</span>
+            <span class="lang-en">Canada / New Zealand (Immersion)</span>
+          </button>
+        </div>
+
+        <div class="scenario-result" id="scenario-output">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 02: WAYS TO EXPLORE TEACHING -->
+    <!-- ============================================================ -->
+    <section id="sec-ways" class="study-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02</span>
+          <span class="dossier-meta">PROFESSIONAL GROWTH · 7 WAYS TO EXPLORE TEACHING</span>
+        </div>
+        <button type="button" id="mark-btn-m2" class="mark-read-btn" onclick="toggleModuleRead('m2')">
+          <span class="lang-ar">تحديد كمقروء</span>
+          <span class="lang-en">Mark as Reviewed</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-heading">
+          <span class="lang-ar">سبع طرق عملية لاستكشاف التدريس وتطوير الأداء المهني</span>
+          <span class="lang-en">Seven Ways to Explore and Develop Language Teaching</span>
+        </h2>
+        <p class="section-standfirst">
+          <span class="lang-ar">لا يقتصر تطوير التدريس على القراءة النظرية؛ بل يمتد من المؤتمرات والتوجيه المهني إلى تقمص دور المتعلم وإجراء البحث الإجرائي الدوري.</span>
+          <span class="lang-en lang-en-block">Exploring teaching ranges from reading journals and attending global conventions to mentoring, portfolios, learning a new language, action research, and classroom observation.</span>
+        </p>
+      </div>
+
+      <!-- Structured Table of All 7 Ways -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-point">
+                <span class="cell-ar">الطريقة</span>
+                <span class="cell-en">Approach</span>
+              </th>
+              <th>
+                <span class="cell-ar">الوصف والأهمية</span>
+                <span class="cell-en">Core Purpose &amp; Scope</span>
+              </th>
+              <th>
+                <span class="cell-ar">أعلام ومصطلحات مفتاحية</span>
+                <span class="cell-en">Key Names, Acronyms &amp; Facts</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-num">01</td>
+              <td class="col-point">
+                <span class="cell-ar">قراءة الكتب والمجلات المهنية</span>
+                <span class="cell-en">Reading Professional Books &amp; Journals</span>
+              </td>
+              <td>
+                <span class="cell-ar">وسيلة واضحة وأساسية لاكتساب المعرفة في تدريس <bdi dir="ltr">ESL/EFL</bdi>؛ وتغطي التخطيط للدروس، إدارة الصف، التقييم، التكنولوجيا التعليمية، التعلم القائم على المهام، وتدريس المهارات الأربع والقواعد والمفردات والنطق.</span>
+                <span class="cell-en">A rather obvious way to gain essential knowledge about ESL/EFL teaching: lesson planning, classroom management, assessment, educational technology, task-based learning, the 4 skills, grammar, vocabulary, and pronunciation.</span>
+              </td>
+              <td>
+                <span class="cell-ar">المهارات الأربع + التقييم + إدارة الصف.</span>
+                <span class="cell-en">Core knowledge base for ESL/EFL instruction.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">02</td>
+              <td class="col-point">
+                <span class="cell-ar">حضور المؤتمرات المهنية</span>
+                <span class="cell-en">Attending Professional Conferences</span>
+              </td>
+              <td>
+                <span class="cell-ar">يتيح الاطلاع على تجارب الزملاء في منطقتك، وعرض تقنياتك الخاصة أو بحوثك الإجرائية، والاستماع لمحاضرات في القرائية وتحليل الخطاب واكتساب اللغة والتدريس.</span>
+                <span class="cell-en">Allows teachers to hear what colleagues in their area are doing, present their own techniques or action research, and attend talks on literacy, discourse analysis, language acquisition, and pedagogy.</span>
+              </td>
+              <td>
+                <span class="cell-ar"><bdi dir="ltr">TESOL</bdi> (مؤتمر سنوي تتغير مدينته؛ ولكل ولاية أمريكية فرع)، <bdi dir="ltr">IATEFL</bdi> (أوروبا، مشاركون من أكثر من 100 دولة)، <bdi dir="ltr">AAAL</bdi> (الجمعية الأمريكية للغويات التطبيقية).</span>
+                <span class="cell-en"><strong>TESOL</strong> (changes city yearly; state chapters), <strong>IATEFL</strong> (usually European country; 100+ countries), <strong>AAAL</strong> (American Assoc. of Applied Linguistics).</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">03</td>
+              <td class="col-point">
+                <span class="cell-ar">علاقة التوجيه والإرشاد</span>
+                <span class="cell-en">Establishing a Mentoring Relationship</span>
+              </td>
+              <td>
+                <span class="cell-ar">علاقة مهنية تفاعلية مستمرة، قائمة على الدعم والمشاركة المعرفية والمواقف العملية بين معلم أكثر خبرة (المرشد <bdi dir="ltr">Mentor</bdi>) وزميله.</span>
+                <span class="cell-en">An interpersonal, ongoing, situated, supportive, and informative professional relationship between a more experienced teacher (the mentor) and a peer.</span>
+              </td>
+              <td>
+                <span class="cell-ar">ذات تاريخ عريق يعود لملحمة هوميروس <strong>«الأوديسة»</strong> حيث وجّه قبطان حكيم ابن أوديسيوس <strong>«تيليماخوس»</strong>.</span>
+                <span class="cell-en">Long history going back to Homer’s <em>Odyssey</em>, where a wise old sea captain guided Odysseus’s son, <strong>Telemachus</strong>.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">04</td>
+              <td class="col-point">
+                <span class="cell-ar">ملف الإنجاز التدريسي</span>
+                <span class="cell-en">Teaching Portfolio</span>
+              </td>
+              <td>
+                <span class="cell-ar">تجميع وثائقي للأعمال يساعد المعلم على التأمل وفهم ما تعلمه في برامج الإعداد، وإثبات كفاءاته المهنية عند التقديم على الوظائف.</span>
+                <span class="cell-en">A collection of work that helps teachers make sense of what they learned in preparation programs, demonstrates competencies, recognizes the complexities of learning to teach, and supports job applications.</span>
+              </td>
+              <td>
+                <span class="cell-ar">أشارت الباحثة <strong>كارين جونسون</strong> إلى دوره في استيعاب المعلم لما تعلمه.</span>
+                <span class="cell-en"><strong>Karen Johnson</strong> notes it helps teachers make sense of what they have learned.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">05</td>
+              <td class="col-point">
+                <span class="cell-ar">تعلم لغة جديدة</span>
+                <span class="cell-en">Learning Another Language</span>
+              </td>
+              <td>
+                <span class="cell-ar">يضع المعلم نفسه في دور <strong>المتعلم</strong> لتحقيق ثلاث فوائد: (1) فهم التحديات التي يواجهها الطلاب، (2) تعميق فهم كيفية عمل اللغة، (3) اكتشاف طرق التدريس الناجحة وغير الفعالة من منظور الطالب.</span>
+                <span class="cell-en">Assuming the role of a <strong>learner</strong> yields 3 advantages: (1) better understanding learners’ challenges, (2) deeper insight into language, (3) insight into ways of teaching that work and don’t work.</span>
+              </td>
+              <td>
+                <span class="cell-ar">حدد هذه المزايا الثلاث المؤلفون: <strong>بيلي، وكيرتس، ونونان</strong>.</span>
+                <span class="cell-en">Advantages identified by <strong>Bailey, Curtis, and Nunan</strong>.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">06</td>
+              <td class="col-point">
+                <span class="cell-ar">البحث الإجرائي ومشاركته</span>
+                <span class="cell-en">Action Research &amp; Sharing</span>
+              </td>
+              <td>
+                <span class="cell-ar">منهج دوري يرتكز على <strong>طرح المشكلات</strong>: تحديد مشكلة صفية، بناء وتنفيذ خطة عمل، التأمل في مدى نجاح الخطة، ثم طرح مشكلة جديدة بناءً على الوعي المتولد، ومشاركة النتائج في المنتديات والمجلات.</span>
+                <span class="cell-en">A <strong>cyclic</strong> process centered on <strong>problem posing</strong>: (1) pose classroom problem, (2) initiate plan of action, (3) reflect on how well it works, (4) pose a new problem from generated awareness; share in forums &amp; journals.</span>
+              </td>
+              <td>
+                <span class="cell-ar">دورة مستمرة وليست عملية لمرة واحدة فقط.</span>
+                <span class="cell-en">Cyclic inquiry (never a one-time process).</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">07</td>
+              <td class="col-point">
+                <span class="cell-ar">الملاحظة والحديث والمذكرات</span>
+                <span class="cell-en">Observation, Talk &amp; Journaling</span>
+              </td>
+              <td>
+                <span class="cell-ar">تشمل ملاحظة المعلمين الآخرين وملاحظة الذات (<bdi dir="ltr">Self-observation</bdi>)، والتحدث مع الزملاء عما نلاحظه، وكتابة المذكرات التدريسية (<bdi dir="ltr">Teacher Journal</bdi>) لفتح آفاق جديدة.</span>
+                <span class="cell-en">Includes observing other teachers and <strong>self-observation</strong>, talking with other teachers about observed teaching, and writing about teaching in a <strong>journal</strong>.</span>
+              </td>
+              <td>
+                <span class="cell-ar">المرآة العاكسة للممارسة الصفية اليومية.</span>
+                <span class="cell-en">Opens new possibilities for instructional growth.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Action Research Cyclic SVG Diagram -->
+      <div class="diagram-box">
+        <div class="panel-header">
+          <h3 class="card-title" style="margin:0;">
+            <span class="index-badge">FIG 2.1</span>
+            <span class="lang-ar">المخطط الدوري للبحث الإجرائي القائم على طرح المشكلات</span>
+            <span class="lang-en">The Cyclic Action Research Process (Problem Posing)</span>
+          </h3>
+          <span class="dossier-meta">CONTINUOUS INQUIRY LOOP</span>
+        </div>
+        <div class="svg-wrap">
+          <svg class="svg-diagram" viewBox="0 0 820 230" role="img" aria-label="Action research 4-stage cyclic diagram">
+            <defs>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--secondary);" />
+              </marker>
+            </defs>
+            <!-- Stage 1 -->
+            <rect x="20" y="45" width="165" height="92" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 2;" />
+            <rect x="20" y="45" width="165" height="24" rx="4" style="fill: var(--primary-container);" />
+            <text x="102" y="61" text-anchor="middle" style="fill: var(--on-primary-container); font-family: var(--font-label); font-size: 11px; font-weight: 700;">STEP 01 · POSE</text>
+            <text x="102" y="92" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-ar); font-size: 13px; font-weight: 700;">تحديد مشكلة صفية</text>
+            <text x="102" y="114" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-en); font-size: 11px;">Pose classroom problem</text>
+
+            <line x1="187" y1="91" x2="218" y2="91" style="stroke: var(--secondary); stroke-width: 2;" marker-end="url(#arrow-head)" />
+
+            <!-- Stage 2 -->
+            <rect x="225" y="45" width="165" height="92" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 2;" />
+            <rect x="225" y="45" width="165" height="24" rx="4" style="fill: var(--secondary);" />
+            <text x="307" y="61" text-anchor="middle" style="fill: var(--on-primary); font-family: var(--font-label); font-size: 11px; font-weight: 700;">STEP 02 · ACT</text>
+            <text x="307" y="92" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-ar); font-size: 13px; font-weight: 700;">بناء وتنفيذ خطة عمل</text>
+            <text x="307" y="114" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-en); font-size: 11px;">Initiate plan of action</text>
+
+            <line x1="392" y1="91" x2="423" y2="91" style="stroke: var(--secondary); stroke-width: 2;" marker-end="url(#arrow-head)" />
+
+            <!-- Stage 3 -->
+            <rect x="430" y="45" width="165" height="92" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 2;" />
+            <rect x="430" y="45" width="165" height="24" rx="4" style="fill: var(--data-3);" />
+            <text x="512" y="61" text-anchor="middle" style="fill: var(--on-primary); font-family: var(--font-label); font-size: 11px; font-weight: 700;">STEP 03 · REFLECT</text>
+            <text x="512" y="92" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-ar); font-size: 13px; font-weight: 700;">التأمل في مدى النجاح</text>
+            <text x="512" y="114" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-en); font-size: 11px;">Reflect on plan results</text>
+
+            <line x1="597" y1="91" x2="628" y2="91" style="stroke: var(--secondary); stroke-width: 2;" marker-end="url(#arrow-head)" />
+
+            <!-- Stage 4 -->
+            <rect x="635" y="45" width="165" height="92" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 2;" />
+            <rect x="635" y="45" width="165" height="24" rx="4" style="fill: var(--primary);" />
+            <text x="717" y="61" text-anchor="middle" style="fill: var(--on-primary); font-family: var(--font-label); font-size: 11px; font-weight: 700;">STEP 04 · NEW POSE</text>
+            <text x="717" y="92" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-ar); font-size: 13px; font-weight: 700;">طرح مشكلة جديدة</text>
+            <text x="717" y="114" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-en); font-size: 11px;">Pose new problem</text>
+
+            <!-- Return Cycle Loop -->
+            <path d="M 717 140 L 717 186 L 102 186 L 102 143" fill="none" style="stroke: var(--tertiary); stroke-width: 2; stroke-dasharray: 6 4;" marker-end="url(#arrow-head)" />
+            <rect x="275" y="172" width="270" height="28" rx="4" style="fill: var(--surface-container); stroke: var(--outline-variant);" />
+            <text x="410" y="190" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-ar); font-size: 12px; font-weight: 700;">دورة مستمرة من الوعي المتجدد · Cyclic Process</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 03: 4-STEP SELF-EXPLORATION CYCLE, ANALYSIS & TALK -->
+    <!-- ============================================================ -->
+    <section id="sec-cycle" class="study-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03</span>
+          <span class="dossier-meta">PAGES 19, 21, 28, 30 · SELF-EXPLORATION CYCLE &amp; TALK</span>
+        </div>
+        <button type="button" id="mark-btn-m3" class="mark-read-btn" onclick="toggleModuleRead('m3')">
+          <span class="lang-ar">تحديد كمقروء</span>
+          <span class="lang-en">Mark as Reviewed</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-heading">
+          <span class="lang-ar">دورة الاستكشاف الذاتي ذات الخطوات الأربع، وتحليل العينات، والحوار التأملي</span>
+          <span class="lang-en">The 4-Step Exploration Cycle, Interaction Analysis &amp; Exploratory Talk</span>
+        </h2>
+        <p class="section-standfirst">
+          <span class="lang-ar">انقر على أي خطوة في المخطط التفاعلي لاستعراض تفاصيلها السبعة وأسئلتها التأملية وخيارات التغيير، ثم قارن بين أنظمة الترميز والحوار التقييمي.</span>
+          <span class="lang-en lang-en-block">Click any step in the interactive diagram to inspect its procedures, reflective self-questions, and change strategies, alongside COLT/FOCUS coding and Arcario’s talk model.</span>
+        </p>
+      </div>
+
+      <!-- Interactive 4-Step Cycle Explorer -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3 class="card-title" style="margin:0;">
+            <span class="index-badge">FIG 3.1</span>
+            <span class="lang-ar">مخطط دورة الاستكشاف الذاتي التفاعلي (صفحة 19)</span>
+            <span class="lang-en">Interactive 4-Step Self-Exploration Cycle (Page 19)</span>
+          </h3>
+          <span class="dossier-meta">CLICK A STEP TO INSPECT</span>
+        </div>
+
+        <div class="cycle-layout">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 380 340" style="width:100%; max-width:380px; height:auto;" role="img" aria-label="4-step reflective teaching cycle">
+              <defs>
+                <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--secondary);" />
+                </marker>
+              </defs>
+              <!-- Connectors forming a loop -->
+              <path d="M 190 76 L 265 130" fill="none" style="stroke: var(--secondary); stroke-width: 2.2;" marker-end="url(#cycle-arrow)" />
+              <path d="M 275 198 L 195 256" fill="none" style="stroke: var(--secondary); stroke-width: 2.2;" marker-end="url(#cycle-arrow)" />
+              <path d="M 178 260 L 105 202" fill="none" style="stroke: var(--secondary); stroke-width: 2.2;" marker-end="url(#cycle-arrow)" />
+              <path d="M 105 130 L 178 76" fill="none" style="stroke: var(--tertiary); stroke-width: 2.2; stroke-dasharray: 5 3;" marker-end="url(#cycle-arrow)" />
+
+              <!-- Center Label -->
+              <circle cx="190" cy="170" r="38" style="fill: var(--surface-container); stroke: var(--outline-variant);" />
+              <text x="190" y="166" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 700;">CYCLE</text>
+              <text x="190" y="182" text-anchor="middle" style="fill: var(--secondary); font-family: var(--font-ar); font-size: 11px; font-weight: 700;">4 خطوات</text>
+
+              <!-- Step 1 (Top) -->
+              <g id="svg-step-1" class="cycle-svg-btn active" onclick="selectCycleStep(1)">
+                <rect x="95" y="16" width="190" height="60" class="cycle-node-rect" />
+                <text x="190" y="42" text-anchor="middle" class="cycle-node-title">1. التدريس وجمع العينات</text>
+                <text x="190" y="61" text-anchor="middle" class="cycle-node-sub">Teach &amp; Collect Samples</text>
+              </g>
+
+              <!-- Step 2 (Right) -->
+              <g id="svg-step-2" class="cycle-svg-btn" onclick="selectCycleStep(2)">
+                <rect x="215" y="135" width="155" height="64" class="cycle-node-rect" />
+                <text x="292" y="162" text-anchor="middle" class="cycle-node-title">2. تحليل التفاعل</text>
+                <text x="292" y="182" text-anchor="middle" class="cycle-node-sub">Analyze Interaction</text>
+              </g>
+
+              <!-- Step 3 (Bottom) -->
+              <g id="svg-step-3" class="cycle-svg-btn" onclick="selectCycleStep(3)">
+                <rect x="95" y="256" width="190" height="62" class="cycle-node-rect" />
+                <text x="190" y="283" text-anchor="middle" class="cycle-node-title">3. التأمل والتفسير</text>
+                <text x="190" y="303" text-anchor="middle" class="cycle-node-sub">Reflection &amp; Interpretation</text>
+              </g>
+
+              <!-- Step 4 (Left) -->
+              <g id="svg-step-4" class="cycle-svg-btn" onclick="selectCycleStep(4)">
+                <rect x="10" y="135" width="155" height="64" class="cycle-node-rect" />
+                <text x="87" y="162" text-anchor="middle" class="cycle-node-title">4. إحداث التغييرات</text>
+                <text x="87" y="182" text-anchor="middle" class="cycle-node-sub">Generate Changes</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="cycle-step-tabs" role="tablist" aria-label="Cycle steps">
+              <button type="button" id="tab-step-1" class="cycle-tab-btn active" onclick="selectCycleStep(1)">01</button>
+              <button type="button" id="tab-step-2" class="cycle-tab-btn" onclick="selectCycleStep(2)">02</button>
+              <button type="button" id="tab-step-3" class="cycle-tab-btn" onclick="selectCycleStep(3)">03</button>
+              <button type="button" id="tab-step-4" class="cycle-tab-btn" onclick="selectCycleStep(4)">04</button>
+            </div>
+            <div class="cycle-detail-card" id="cycle-detail-box">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pages 21, 28, 30 Structured Cards & Table -->
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <!-- Page 21: Analyzing Samples & Coding Systems -->
+        <article class="figure-card accent-top">
+          <h3 class="card-title">
+            <span class="index-badge">P.21</span>
+            <span class="lang-ar">تحليل العينات وأنظمة الترميز والاستكشاف الخالص</span>
+            <span class="lang-en">Analyzing Samples, Coding &amp; Pure Exploration</span>
+          </h3>
+          <div class="lang-ar">
+            <ul class="substep-list">
+              <li><strong>تعديد الأسئلة وتدوينها:</strong> الاستماع أو مشاهدة التسجيل وعدّ كل سؤال تطرحه وتدوين أمثلة فعلية للأسئلة.</li>
+              <li><strong>التفريغ النصي والترميز:</strong> كتابة مقاطع نصية قصيرة ثم ترميزها بأنظمة تصنيف معتمدة مثل:
+                <br><bdi dir="ltr"><strong>COLT</strong>: Communicative Orientation of Language Teaching</bdi>
+                <br><bdi dir="ltr"><strong>FOCUS</strong>: Foci on Communications Used in Settings</bdi>
+              </li>
+              <li><strong>الاستكشاف الخالص (<bdi dir="ltr">Pure Exploration</bdi>):</strong> عكس التركيز على هدف محدد؛ لا يركز على هدف ملاحظة معين بل يبدأ <strong>بذهن فارغ</strong> تماماً (دون فرضيات مسبقة).</li>
+            </ul>
+          </div>
+          <div class="lang-en lang-en-block" style="margin-top: var(--space-sm);">
+            <ul class="substep-list">
+              <li><strong>Tallying &amp; jotting questions:</strong> Listen to/view the tape, tally each question asked, and jot down examples of actual questions.</li>
+              <li><strong>Transcript coding systems:</strong>
+                <br><strong>COLT:</strong> Communicative Orientation of Language Teaching
+                <br><strong>FOCUS:</strong> Foci on Communications Used in Settings
+              </li>
+              <li><strong>Pure Exploration:</strong> The opposite of having a particular focus; it does not focus on a specific observation objective, but begins with an <strong>empty mind</strong>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Page 28: Observing Other Teachers -->
+        <article class="figure-card gold-top">
+          <h3 class="card-title">
+            <span class="index-badge">P.28</span>
+            <span class="lang-ar">استكشاف التدريس عبر ملاحظة المعلمين الآخرين</span>
+            <span class="lang-en">Exploring Teaching by Observing Others</span>
+          </h3>
+          <div class="lang-ar">
+            <p>أثناء ملاحظة زملائنا المعلمين، نجمع عينات التدريس بأربع طرق رئيسية:</p>
+            <ul class="substep-list">
+              <li>تدوين ملاحظات سريعة (<bdi dir="ltr">Fast notes</bdi>)</li>
+              <li>رسم مخططات صفية (<bdi dir="ltr">Draw sketches</bdi>)</li>
+              <li>تعديد/عدّ السلوكيات (<bdi dir="ltr">Tally behaviors</bdi>)</li>
+              <li>كتابة عينات تفريغ نصي قصيرة للتفاعل (<bdi dir="ltr">Short transcript-like samples</bdi>)</li>
+            </ul>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <p class="aside-title">تشبيه فانسلو (<bdi dir="ltr">Fanselow</bdi>)</p>
+              <p style="margin:0;">تعمل ملاحظة الآخرين <strong>كمرآة</strong> لبناء المعرفة بالذات وعكس عاداتنا التدريسية الخاصة.</p>
+            </div>
+          </div>
+          <div class="lang-en lang-en-block" style="margin-top: var(--space-sm);">
+            <p>While observing other teachers, we collect samples of teaching by:</p>
+            <ul class="substep-list">
+              <li>Taking fast notes</li>
+              <li>Drawing sketches</li>
+              <li>Tallying behaviors</li>
+              <li>Noting short transcript-like samples of interaction</li>
+            </ul>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <p class="aside-title">Fanselow’s Mirror Principle</p>
+              <p style="margin:0;">Observing others acts as a <strong>mirror</strong> to construct self-knowledge and reflect our own teaching habits.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Page 30: Exploring Teaching through Talk (Arcario's 3-Step Sequence) -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">
+              <span class="index-badge">P.30</span>
+              <span class="lang-ar">استكشاف التدريس عبر الحوار: طبيعة الحفاظ على ماء الوجه وتسلسل بول أركاريو</span>
+              <span class="lang-en">Exploring Teaching through Talk: Face-Saving Nature &amp; Paul Arcario’s Sequence</span>
+            </h3>
+          </div>
+          <span class="dossier-meta">3-STEP EVALUATIVE SEQUENCE</span>
+        </div>
+
+        <p style="margin-top:0;">
+          <span class="lang-ar">غالباً ما يتخذ الحديث عن التدريس بين معلمي <bdi dir="ltr">EFL/ESL</bdi> طابع <strong>الحفاظ على ماء الوجه (<bdi dir="ltr">Face-saving nature</bdi>)</strong> لتجنب الإحراج، ويتبع عادةً تسلسلاً تقييمياً من ثلاث خطوات كما وصفه <strong>بول أركاريو</strong>:</span>
+          <span class="lang-en lang-en-block">Talking about teaching among EFL/ESL teachers often takes on a <strong>face-saving nature</strong> and commonly follows Paul Arcario’s three-step evaluative sequence:</span>
+        </p>
+
+        <div class="arcario-grid">
+          <div class="arcario-step">
+            <span class="index-badge">STEP 01</span>
+            <h4 style="margin: var(--space-xs) 0;">
+              <span class="lang-ar">تقييم إيجابي أو سلبي</span>
+              <span class="lang-en">Positive or Negative Evaluation</span>
+            </h4>
+            <p style="margin:0; font-size:0.92rem; color: var(--on-surface-variant);">
+              <span class="lang-ar">تقديم حكم أو ملاحظة تقييمية أولية، مثل: «أعتقد أن الطلاب يتحدثون كثيراً» أو «ربما لا يملك الطلاب فرصاً كافية للتحدث».</span>
+              <span class="lang-en lang-en-block">Making an initial evaluative statement (e.g., “I think the students are talking a lot” or “Maybe the students don’t have enough chances to speak”).</span>
+            </p>
+          </div>
+
+          <div class="arcario-step">
+            <span class="index-badge">STEP 02</span>
+            <h4 style="margin: var(--space-xs) 0;">
+              <span class="lang-ar">التبرير والشرح</span>
+              <span class="lang-en">Justification</span>
+            </h4>
+            <p style="margin:0; font-size:0.92rem; color: var(--on-surface-variant);">
+              <span class="lang-ar">تقديم سبب وتفسير لسبب طرح ذلك التقييم الأولي حول الموقف الصفي.</span>
+              <span class="lang-en lang-en-block">Providing an explanation of why the evaluative comment was made.</span>
+            </p>
+          </div>
+
+          <div class="arcario-step active-ex">
+            <span class="index-badge">STEP 03</span>
+            <h4 style="margin: var(--space-xs) 0;">
+              <span class="lang-ar">التوجيه والوصفة</span>
+              <span class="lang-en">Prescription</span>
+            </h4>
+            <p style="margin:0; font-size:0.92rem; color: var(--on-surface-variant);">
+              <span class="lang-ar">تقديم نصيحة أو توجيه محدد لما ينبغي فعله للتحسين، مثل: «يجب عليك الإكثار من العمل الجماعي».</span>
+              <span class="lang-en lang-en-block">Giving advice or prescriptions on what should be done to improve (e.g., “You should do more group work”).</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 04: YOSHI VS KATHY CASE STUDY -->
+    <!-- ============================================================ -->
+    <section id="sec-yoshi-kathy" class="study-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04</span>
+          <span class="dossier-meta">CHAPTER 1 · YOSHI VS. KATHY CASE COMPARISON</span>
+        </div>
+        <button type="button" id="mark-btn-m4" class="mark-read-btn" onclick="toggleModuleRead('m4')">
+          <span class="lang-ar">تحديد كمقروء</span>
+          <span class="lang-en">Mark as Reviewed</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-heading">
+          <span class="lang-ar">دراسة حالة: مقارنة شاملة بين أسلوب «يوشي» وأسلوب «كاثي»</span>
+          <span class="lang-en">Case Study: Comparing Yoshi’s and Kathy’s Teaching</span>
+        </h2>
+        <p class="section-standfirst">
+          <span class="lang-ar">يُدرّس يوشي في بيئة شركات وتدرّس كاثي في مدرسة ثانوية؛ ويكشف الفارق بينهما أن «المسؤولية عن التطوير الذاتي» هي السبب الأبرز لاختلاف جودة أدائهما.</span>
+          <span class="lang-en lang-en-block">Yoshi teaches in a corporate setting while Kathy teaches at a high school; their contrast highlights that taking responsibility for one’s own development is the most significant differentiator.</span>
+        </p>
+      </div>
+
+      <!-- 7-Point Comparison Table -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-point">
+                <span class="cell-ar">نقطة المقارنة</span>
+                <span class="cell-en">Dimension</span>
+              </th>
+              <th>
+                <span class="cell-ar">يوشي (<bdi dir="ltr">Yoshi</bdi>)</span>
+                <span class="cell-en">Yoshi</span>
+              </th>
+              <th>
+                <span class="cell-ar">كاثي (<bdi dir="ltr">Kathy</bdi>)</span>
+                <span class="cell-en">Kathy</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-num">01</td>
+              <td class="col-point">
+                <span class="cell-ar">أسلوب التدريس</span>
+                <span class="cell-en">Style of Teaching</span>
+              </td>
+              <td>
+                <span class="cell-ar">يسير في دروسه بأسلوب <strong>«الخطوة الثابتة» (<bdi dir="ltr">Lockstep</bdi>)</strong>، متبعاً الكتاب المدرسي في الغالب.</span>
+                <span class="cell-en">Goes through lessons in a <strong>“lockstep”</strong> way, mostly following the text.</span>
+              </td>
+              <td>
+                <span class="cell-ar">تصمم دروسها بنفسها وتجلب أفكاراً مبتكرة إلى تدريسها.</span>
+                <span class="cell-en">Designs her own lessons and brings innovative ideas into her teaching.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">02</td>
+              <td class="col-point">
+                <span class="cell-ar">اتباع المقرر</span>
+                <span class="cell-en">Following the Course</span>
+              </td>
+              <td>
+                <span class="cell-ar">يتبع برنامجاً ثابتاً: تسجيل صوتي، فقرة قراءة، أسئلة استيعاب، فقرة قراءة أخرى، ثم أسئلة مناقشة. نادراً ما يكسر هذا الترتيب حتى عندما يفقد الطلاب اهتمامهم، لأنه يشعر بالأمان مع الكتاب.</span>
+                <span class="cell-en">Follows a fixed program: tape, reading, comprehension questions, another reading, discussion questions. Rarely breaks order even when students lose interest; feels <strong>secure</strong> with the text.</span>
+              </td>
+              <td>
+                <span class="cell-ar">لا تعتمد على طريقة واحدة جامدة في التدريس.</span>
+                <span class="cell-en">Does not seem to rely on one way of teaching.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">03</td>
+              <td class="col-point">
+                <span class="cell-ar">محور الدرس</span>
+                <span class="cell-en">Center of the Lesson</span>
+              </td>
+              <td>
+                <span class="cell-ar">هو <strong>محور الدرس</strong>؛ يشرح معنى النص بنفسه ولا يطلب من الطلاب التفاوض على المعنى معه أو مع بعضهم.</span>
+                <span class="cell-en">He is the <strong>center</strong> of the lesson; explains text meaning himself without asking students to negotiate meaning with him or each other.</span>
+              </td>
+              <td>
+                <span class="cell-ar">لا تجعل نفسها المحور، بل تحوّل الصف إلى <strong>مجتمع متعلمين</strong> يتحدثون بالإنجليزية ويطرحون أسئلة حقيقية ويتحملون قدراً من المسؤولية عن تعلمهم.</span>
+                <span class="cell-en">Makes the class a <strong>community of learners</strong> who talk in English, ask real questions, and take responsibility for their learning.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">04</td>
+              <td class="col-point">
+                <span class="cell-ar">التدريب</span>
+                <span class="cell-en">Training</span>
+              </td>
+              <td>
+                <span class="cell-ar">لم يذكر الكتاب تلقيه تدريباً مهنياً خاصاً.</span>
+                <span class="cell-en">The book does not mention special training for him.</span>
+              </td>
+              <td>
+                <span class="cell-ar">تلقت تدريباً مكثفاً ضمن <strong>فيلق السلام (<bdi dir="ltr">Peace Corps</bdi>)</strong>، لكنه كان موجزاً وعرفها فقط بأساسيات عمل معلم <bdi dir="ltr">EFL</bdi>.</span>
+                <span class="cell-en">Had intensive <strong>Peace Corps training</strong>, though brief and only introducing what EFL teachers do in the classroom.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">05</td>
+              <td class="col-point">
+                <span class="cell-ar">الخلفية الثقافية</span>
+                <span class="cell-en">Cultural Background</span>
+              </td>
+              <td>
+                <span class="cell-ar">متحدث شبه أصلي للإنجليزية يشترك مع طلابه في نفس اللغة والثقافة؛ لذا قد يترددون في التحدث بالإنجليزية معه، وغالباً يتحدث معهم <strong>اليابانية</strong> خارج الصف.</span>
+                <span class="cell-en">Near-native speaker sharing his students’ language and culture; they may hesitate to speak English with him, and he likely speaks <strong>Japanese</strong> with them outside class.</span>
+              </td>
+              <td>
+                <span class="cell-ar">متحدثة أصلية للإنجليزية من أمريكا.</span>
+                <span class="cell-en">Native speaker of English from America.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">06</td>
+              <td class="col-point">
+                <span class="cell-ar">بيئة التدريس</span>
+                <span class="cell-en">Teaching Setting</span>
+              </td>
+              <td>
+                <span class="cell-ar"><strong>بيئة شركات (<bdi dir="ltr">Corporate setting</bdi>):</strong> تأتي واجبات العمل قبل دروس الإنجليزية والواجبات المنزلية، كما أن <strong>الحضور (<bdi dir="ltr">Attendance</bdi>)</strong> غير إلزامي.</span>
+                <span class="cell-en"><strong>Corporate world:</strong> business duties come before English classes and homework, and <strong>attendance</strong> is not required.</span>
+              </td>
+              <td>
+                <span class="cell-ar">تدرّس في <strong>مدرسة ثانوية</strong>، حيث يبدي كثير من الطلاب دافعية عالية لتعلم الإنجليزية.</span>
+                <span class="cell-en">Teaches at a <strong>high school</strong>, where many students are quite motivated to learn English.</span>
+              </td>
+            </tr>
+            <tr class="highlight-row">
+              <td class="col-num">07</td>
+              <td class="col-point">
+                <span class="cell-ar">التطوير الذاتي (السبب الأهم)</span>
+                <span class="cell-en">Own Development (Most Significant)</span>
+              </td>
+              <td>
+                <span class="cell-ar">بدأ لتوّه يدرك الحاجة للعمل على تطوير ذاته مهنياً.</span>
+                <span class="cell-en">Only now realizing the need to work on his own development.</span>
+              </td>
+              <td>
+                <span class="cell-ar">حريصة ومتحمسة لتحمل المسؤولية عن تطوير ذاتها باستمرار.</span>
+                <span class="cell-en">Eager to take responsibility for her own development.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Visual Spectrum Graphic: Yoshi vs Kathy -->
+      <div class="diagram-box">
+        <div class="panel-header">
+          <h3 class="card-title" style="margin:0;">
+            <span class="index-badge">FIG 4.1</span>
+            <span class="lang-ar">البوصلة التربوية: الفارق في التمركز حول المتعلم والمبادرة الذاتية</span>
+            <span class="lang-en">Instructional Spectrum: Teacher-Centered Lockstep vs. Learner-Centered Inquiry</span>
+          </h3>
+          <span class="dossier-meta">CASE PROFILE</span>
+        </div>
+        <div class="svg-wrap">
+          <svg class="svg-diagram" viewBox="0 0 800 220" role="img" aria-label="Comparison spectrum between Yoshi and Kathy">
+            <!-- Headers -->
+            <text x="190" y="24" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-ar); font-size: 13px; font-weight: 700;">نموذج يوشي (التقيد بالكتاب) · Yoshi</text>
+            <text x="610" y="24" text-anchor="middle" style="fill: var(--secondary); font-family: var(--font-ar); font-size: 13px; font-weight: 700;">نموذج كاثي (المرونة والتطوير) · Kathy</text>
+            <line x1="400" y1="10" x2="400" y2="210" style="stroke: var(--outline-variant); stroke-width: 1.5; stroke-dasharray: 4 4;" />
+
+            <!-- Row 1 -->
+            <text x="400" y="54" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 700;">LESSON FLEXIBILITY</text>
+            <rect x="60" y="64" width="260" height="14" rx="3" style="fill: var(--surface-container-high);" />
+            <rect x="240" y="64" width="80" height="14" rx="3" style="fill: var(--data-2);" />
+            <rect x="480" y="64" width="260" height="14" rx="3" style="fill: var(--surface-container-high);" />
+            <rect x="480" y="64" width="235" height="14" rx="3" style="fill: var(--data-1);" />
+
+            <!-- Row 2 -->
+            <text x="400" y="106" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 700;">STUDENT NEGOTIATION &amp; VOICE</text>
+            <rect x="60" y="116" width="260" height="14" rx="3" style="fill: var(--surface-container-high);" />
+            <rect x="265" y="116" width="55" height="14" rx="3" style="fill: var(--data-2);" />
+            <rect x="480" y="116" width="260" height="14" rx="3" style="fill: var(--surface-container-high);" />
+            <rect x="480" y="116" width="245" height="14" rx="3" style="fill: var(--data-1);" />
+
+            <!-- Row 3 -->
+            <text x="400" y="158" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 700;">OWNERSHIP OF SELF-DEVELOPMENT</text>
+            <rect x="60" y="168" width="260" height="14" rx="3" style="fill: var(--surface-container-high);" />
+            <rect x="230" y="168" width="90" height="14" rx="3" style="fill: var(--data-2);" />
+            <rect x="480" y="168" width="260" height="14" rx="3" style="fill: var(--surface-container-high);" />
+            <rect x="480" y="168" width="252" height="14" rx="3" style="fill: var(--data-3);" />
+
+            <text x="60" y="205" style="fill: var(--on-surface-variant); font-family: var(--font-ar); font-size: 11px;">اعتماد عالٍ على النص المقرر · Fixed Lockstep</text>
+            <text x="740" y="205" text-anchor="end" style="fill: var(--on-surface-variant); font-family: var(--font-ar); font-size: 11px;">مجتمع متعلمين + مبادرة ذاتية · Community of Learners</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 05: SEVEN FACTORS CENTRAL TO TEACHER SELF-DEVELOPMENT -->
+    <!-- ============================================================ -->
+    <section id="sec-factors" class="study-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">05</span>
+          <span class="dossier-meta">CHAPTER 1 · 7 FACTORS CENTRAL TO SELF-DEVELOPMENT</span>
+        </div>
+        <button type="button" id="mark-btn-m5" class="mark-read-btn" onclick="toggleModuleRead('m5')">
+          <span class="lang-ar">تحديد كمقروء</span>
+          <span class="lang-en">Mark as Reviewed</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-heading">
+          <span class="lang-ar">العوامل السبعة المركزية للتطوير الذاتي للمعلم</span>
+          <span class="lang-en">Seven Factors Central to Teacher Self-Development</span>
+        </h2>
+        <p class="section-standfirst">
+          <span class="lang-ar">يُبنى النمو المهني المستدام على الوقت، الالتزام المستمر، حل المشكلات، الاستكشاف المجرد، مراجعة الأساسيات، اقتناص الفرص، وتعاون الآخرين.</span>
+          <span class="lang-en lang-en-block">Sustainable growth relies on time, ongoing commitment, problem solving, pure exploration, reviewing basics, seeking opportunities, and the cooperation of others.</span>
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-point">
+                <span class="cell-ar">العامل المركزي</span>
+                <span class="cell-en">Core Factor</span>
+              </th>
+              <th>
+                <span class="cell-ar">التفسير والأمثلة التطبيقية</span>
+                <span class="cell-en">Explanation &amp; Classroom Application</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-num">01</td>
+              <td class="col-point">
+                <span class="cell-ar">التطوير يستغرق وقتاً</span>
+                <span class="cell-en">Development takes time</span>
+              </td>
+              <td>
+                <span class="cell-ar">ملاحظة التفاعل، زيارة صفوف الزملاء، كتابة المذكرات (<bdi dir="ltr">Journal</bdi>) والحديث عن التدريس كلها تحتاج وقتاً. يمتلك المعلمون قيد الإعداد (<bdi dir="ltr">Pre-service</bdi>) ميزة الوقت المدمج في برامجهم مقارنة بالمعلمين على رأس العمل (<bdi dir="ltr">In-service</bdi>). ويحتاج المعلمون الجدد وقتاً للانتقال من القلق حول <strong>«البقاء الذاتي» (<bdi dir="ltr">Self-survival</bdi>: ماذا سأفعل غداً في الصف؟)</strong> إلى الاهتمام بتعلم الطلاب واتخاذ قرارات مستنيرة كما فعلت كاثي.</span>
+                <span class="cell-en">Observing interaction, visiting classes, writing in a journal, and talking about teaching take time. <strong>Pre-service</strong> teachers have built-in program time unlike <strong>in-service</strong> teachers. New teachers also need time to move from worrying about <strong>self-survival</strong> (“What do I do tomorrow in class?”) to caring about student learning and making informed decisions.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">02</td>
+              <td class="col-point">
+                <span class="cell-ar">يتطلب التزاماً مستمراً</span>
+                <span class="cell-en">Requires an ongoing commitment</span>
+              </td>
+              <td>
+                <span class="cell-ar">التطوير ليس مقتصراً على فترة الإعداد الجامعي أو بداية المسيرة المهنية؛ فحتى أكثر المعلمين خبرة يمكنهم تعلم أشياء جديدة، مثل استمرار كاثي في التفكير بتأثير تدريسها وبناء صف أكثر تمركزاً حول المتعلم.</span>
+                <span class="cell-en">Not restricted to teacher education programs or early career. Even the most experienced teacher can learn new things—like Kathy continually working toward a more learner-centered classroom.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">03</td>
+              <td class="col-point">
+                <span class="cell-ar">يتعزز عبر حل المشكلات</span>
+                <span class="cell-en">Enhanced through problem solving</span>
+              </td>
+              <td>
+                <span class="cell-ar">عندما يدرك المعلمون المشكلات الصفية ويعملون على حلها (مثل تسريع بداية الحصة أو تشجيع الطلاب على استخدام الإنجليزية أكثر)، يكتشفون طرقاً جديدة للتدريس ويفهمون دورهم بشكل أعمق.</span>
+                <span class="cell-en">Recognizing classroom problems and working to solve them (e.g., starting class quickly, getting students to use more English) reveals new teaching strategies and clarifies the teacher’s role.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">04</td>
+              <td class="col-point">
+                <span class="cell-ar">الاستكشاف لأجل الاستكشاف ذاته</span>
+                <span class="cell-en">Exploration for exploration’s sake</span>
+              </td>
+              <td>
+                <span class="cell-ar">يمكن للمعلمين اكتشاف الكثير بمجرد الفضول والاهتمام الخالص، وليس فقط لحل مشكلة؛ مثل تجربة أسلوب يعاكس الأسلوب الذي تحبه لترى ماذا سيحدث، أو تجربة تقنية جديدة لمجرد أنها تبدو مثيرة للاهتمام.</span>
+                <span class="cell-en">Discovering through pure interest, not only to fix a problem—for instance, trying an approach opposite to the one you love just to see what happens, or testing a technique because it sounds interesting.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">05</td>
+              <td class="col-point">
+                <span class="cell-ar">الانتباه لأساسيات التدريس ومراجعتها</span>
+                <span class="cell-en">Reviewing the basics of EFL/ESL</span>
+              </td>
+              <td>
+                <span class="cell-ar">الاستمرار في مراجعة الأساسيات: طرق خلق فرص التفاعل بالإنجليزية، إدارة السلوك الصفي، المواد والوسائل التعليمية، وطرق تدريس القراءة والكتابة والاستماع والتحدث.</span>
+                <span class="cell-en">Continuously studying ways to create English interaction, manage classroom behavior, use EFL materials/media, and teach reading, writing, listening, and speaking.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">06</td>
+              <td class="col-point">
+                <span class="cell-ar">البحث عن فرص للتطور</span>
+                <span class="cell-en">Searching out opportunities to develop</span>
+              </td>
+              <td>
+                <span class="cell-ar">التحدث مع الزملاء، القراءة المهنية، حضور الندوات وورش العمل، والتدريس في بيئات متنوعة؛ فكلما خاض المعلم أنشطة أكثر، زادت فرص تطوير معتقداته وممارساته التدريسية.</span>
+                <span class="cell-en">Talking with teachers, reading, attending seminars/workshops, and teaching in varied settings—more activities create more chances to raise questions and refine teaching beliefs and practices.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-num">07</td>
+              <td class="col-point">
+                <span class="cell-ar">تعاون الآخرين</span>
+                <span class="cell-en">Cooperation of others</span>
+              </td>
+              <td>
+                <span class="cell-ar">نحتاج إلى الإداريين والطلاب والمعلمين والأصدقاء المستعدين لملاحظتنا والاستماع إلينا ومناقشتنا؛ فبدون تعاونهم يصعب التطوير الذاتي لغياب مصدر <strong>التغذية الراجعة (<bdi dir="ltr">Feedback</bdi>)</strong> و<strong>المحفز للأفكار (<bdi dir="ltr">Stimulus</bdi>)</strong>.</span>
+                <span class="cell-en">Administrators, students, other teachers, and friends willing to observe, listen, and talk with us. Without their cooperation, self-development lacks both <strong>feedback</strong> and a <strong>stimulus</strong> for ideas.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Self-Reflection Checklist -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="card-title" style="margin:0;">
+              <span class="index-badge">CHECK</span>
+              <span class="lang-ar">قائمة التدقيق الذاتي للمعلم: قيّم ممارساتك بناءً على العوامل السبعة</span>
+              <span class="lang-en">Teacher Self-Development Checklist (Saved Automatically)</span>
+            </h3>
+          </div>
+          <span class="progress-pill" id="checklist-score-pill">0 / 7</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);" id="factors-checklist">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 06: COMPREHENSIVE INTERACTIVE QUIZ -->
+    <!-- ============================================================ -->
+    <section id="sec-quiz" class="study-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">06</span>
+          <span class="dossier-meta">ASSESSMENT · MCQ · TRUE/FALSE · FILL IN THE BLANKS</span>
+        </div>
+        <span class="dossier-meta">INSTANT BILINGUAL FEEDBACK</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-heading">
+          <span class="lang-ar">الاختبار التفاعلي الشامل للملزمة (بنك الأسئلة الكامل)</span>
+          <span class="lang-en">Comprehensive Interactive Mastery Quiz</span>
+        </h2>
+        <p class="section-standfirst">
+          <span class="lang-ar">اختبر فهمك عبر 36 سؤالاً مستخلصاً مباشرة من نماذج الاختبارات في المنهج (اختيار من متعدد، صح أو خطأ، وأكمل الفراغ) مع تصحيح فوري وتفسير لكل إجابة.</span>
+          <span class="lang-en lang-en-block">Test your mastery across 36 authentic questions drawn directly from the unit quizzes (Multiple Choice, True/False, and Fill in the Blanks) with instant explanations.</span>
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <!-- Live Quiz Stats -->
+        <div class="quiz-stats-bar">
+          <div class="stat-tile">
+            <div class="stat-label">
+              <span class="lang-ar">الدرجة الكلية</span>
+              <span class="lang-en">Total Score</span>
+            </div>
+            <div class="stat-val" id="q-stat-score">0 / 36</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">
+              <span class="lang-ar">الأسئلة المجابة</span>
+              <span class="lang-en">Answered</span>
+            </div>
+            <div class="stat-val" id="q-stat-answered">0 / 36</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">
+              <span class="lang-ar">نسبة الدقة</span>
+              <span class="lang-en">Accuracy</span>
+            </div>
+            <div class="stat-val" id="q-stat-accuracy">0%</div>
+          </div>
+        </div>
+
+        <!-- Quiz Filters -->
+        <div class="quiz-filters">
+          <div class="filter-group">
+            <label for="filter-topic">
+              <span class="lang-ar">تصفية حسب المحور:</span>
+              <span class="lang-en">Filter by Module:</span>
+            </label>
+            <select id="filter-topic" class="filter-select" onchange="updateQuizFilters()">
+              <option value="all">الكل / All Modules (36)</option>
+              <option value="efl">01 · EFL vs ESL (9)</option>
+              <option value="ways">02 · طرق استكشاف التدريس / Ways to Explore (9)</option>
+              <option value="cycle">03 · الدورة الرباعية والملاحظة / 4-Step Cycle &amp; Talk (9)</option>
+              <option value="yoshi">04–05 · يوشي وكاثي والعوامل السبعة / Yoshi, Kathy &amp; Factors (9)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-type">
+              <span class="lang-ar">نوع السؤال:</span>
+              <span class="lang-en">Question Type:</span>
+            </label>
+            <select id="filter-type" class="filter-select" onchange="updateQuizFilters()">
+              <option value="all">جميع الأنواع / All Formats</option>
+              <option value="mcq">اختيار من متعدد / Multiple Choice</option>
+              <option value="tf">صح أو خطأ / True or False</option>
+              <option value="blank">أكمل الفراغ / Fill in the Blanks</option>
+            </select>
+          </div>
+
+          <button type="button" id="quiz-reset-btn" class="btn-secondary" onclick="resetQuiz(this)">
+            <span class="lang-ar">إعادة ضبط الاختبار</span>
+            <span class="lang-en">Reset Quiz</span>
+          </button>
+        </div>
+
+        <!-- Question Cards List -->
+        <div class="quiz-list" id="quiz-container">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <span class="lang-ar">مادة ملزمة «تطوير المعلم الذاتي» — مبنية على فصول <bdi dir="ltr">EFL vs ESL</bdi>، طرق استكشاف التدريس، دورة الخطوات الأربع والملاحظة، وحالة يوشي وكاثي.</span>
+        <span class="lang-en lang-en-block">Based on source study units: EFL vs. ESL (Chapter 3), Ways to Explore Teaching, 4-Step Exploration Cycle &amp; Observation (pp. 19, 21, 28, 30), and The Self-Developed Language Teacher (Chapter 1).</span>
+      </div>
+      <div class="dossier-meta">CAIRO + GEORGIA · PRINT &amp; BILINGUAL READY</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /*
+       DATA DEFINITIONS (Backtick template literals throughout for safety)
+       */
+    const SCENARIOS = [
+      {
+        type: `EFL`,
+        titleAr: `صف ثانوي في السعودية`,
+        titleEn: `High School Class in Saudi Arabia`,
+        settingAr: `أماكن لا تكون فيها الإنجليزية اللغة الأولى في المجتمع.`,
+        settingEn: `A place where English is not the first or native language.`,
+        popAr: `طلاب متجانسون يتشاركون نفس الخلفية الثقافية واللغوية.`,
+        popEn: `Homogeneous student population sharing a similar background.`,
+        aimAr: `اجتياز اختبارات القبول الجامعي، واستخدام الإنجليزية كلغة عالمية.`,
+        aimEn: `Passing English entrance exams for universities and using English as a global language.`,
+        exposurePct: 22,
+        homogeneityPct: 92,
+        examFocusPct: 88
+      },
+      {
+        type: `ESL`,
+        titleAr: `صف في أستراليا يضم طلاباً من إيطاليا واليابان وتركيا`,
+        titleEn: `Class in Australia with Students from Italy, Japan & Turkey`,
+        settingAr: `دولة تُستعمل فيها الإنجليزية لغةً أولى ووسيلةً للتواصل في المجتمع.`,
+        settingEn: `A country where English is the first language and societal medium of communication.`,
+        popAr: `صف غير متجانس (Heterogeneous) من جنسيات ولغات أم متعددة.`,
+        popEn: `Heterogeneous class with students from many different countries.`,
+        aimAr: `استخدام الإنجليزية مثل الناطق الأصلي ثقافياً واجتماعياً.`,
+        aimEn: `Using English like a native speaker in reading, writing, and cultural interaction.`,
+        exposurePct: 95,
+        homogeneityPct: 18,
+        examFocusPct: 30
+      },
+      {
+        type: `EFL`,
+        titleAr: `طالب في فيتنام يمارس الإنجليزية عبر الإنترنت والفضائيات`,
+        titleEn: `Student in Vietnam Exposed via Internet & Satellite TV`,
+        settingAr: `بيئة EFL تقليدية تشهد تحولاً تدريجياً بفضل التكنولوجيا الحديثة.`,
+        settingEn: `An EFL setting where technology (Internet & satellite TV) is progressively expanding exposure.`,
+        popAr: `طلاب فيتناميون متجانسو الخلفية؛ الصف ما زال الركيزة الأساسية للتدريس.`,
+        popEn: `Homogeneous local learners; classroom remains primary, supplemented by digital media.`,
+        aimAr: `تحليل وفهم الإنجليزية، اجتياز الامتحانات، والتواصل العالمي.`,
+        aimEn: `Analyzing English, passing entrance exams, and global communication.`,
+        exposurePct: 45,
+        homogeneityPct: 90,
+        examFocusPct: 80
+      },
+      {
+        type: `ESL`,
+        titleAr: `متعلمون عرب وإسبان وصينيون يعيشون في كندا أو نيوزيلندا`,
+        titleEn: `Arabic, Spanish & Chinese Speakers Living in Canada or New Zealand`,
+        settingAr: `بيئة لغة ثانية (ESL)؛ الإنجليزية محيطة بالطالب فور خروجه من الصف.`,
+        settingEn: `ESL setting where learners hear and use English in many situations outside class.`,
+        popAr: `متحدثون بلغات أولى مختلفة (العربية، الإسبانية، الصينية، السواحيلية).`,
+        popEn: `Speakers of other first languages integrating into an English-speaking community.`,
+        aimAr: `التفاعل اليومي السلس والاندماج في المجتمع والعمل والدراسة.`,
+        aimEn: `Native-like communicative competence in community, academic, and daily life.`,
+        exposurePct: 96,
+        homogeneityPct: 22,
+        examFocusPct: 25
+      }
+    ];
+
+    const CYCLE_STEPS = {
+      1: {
+        badge: `STEP 01`,
+        titleAr: `الخطوة الأولى: التدريس أثناء جمع عينات من التدريس`,
+        titleEn: `Step 1: Teach while Collecting Samples of Teaching`,
+        descAr: `يبدأ المعلم دورة الاستكشاف داخل الصف الفعلي أثناء تدريسه، عبر تسجيل الدرس صوتياً (Audio) أو مرئياً بالفيديو (Videotape) للحصول على عينة حقيقية قابلة للتحليل بدلاً من الاعتماد على الذاكرة وحدها.`,
+        descEn: `The teacher begins the exploration cycle in the real classroom by recording lessons using audiotape or videotape, capturing authentic samples of teaching rather than relying solely on memory.`,
+        itemsAr: [
+          `استخدام التسجيل الصوتي (Audiotape) أو تسجيل الفيديو (Videotape).`,
+          `توثيق التفاعل الفعلي بين المعلم والطلاب كما حدث تماماً في الصف.`
+        ],
+        itemsEn: [
+          `Collect samples using audiotape or videotape during actual instruction.`,
+          `Preserve real classroom moments for objective analysis in Step 2.`
+        ]
+      },
+      2: {
+        badge: `STEP 02`,
+        titleAr: `الخطوة الثانية: تحليل التفاعل الصفي (7 إجراءات)`,
+        titleEn: `Step 2: Analyze Interaction (7 Procedures)`,
+        descAr: `بعد جمع التسجيل الصوتي أو المرئي، يقوم المعلم بتحليل ما جرى داخل الصف عبر سبع ممارسات منهجية دقيقة:`,
+        descEn: `After collecting the tape, the teacher systematically examines classroom interaction through seven structured procedures:`,
+        itemsAr: [
+          `الاستماع للتسجيل الصوتي أو مشاهدة الفيديو (Listen to / view tape).`,
+          `تدوين الملاحظات ورسم مخطط بسيط للصف (Take notes & sketch).`,
+          `تعديد وحساب سلوكيات معينة للمعلم أو الطلاب (Tally behaviors).`,
+          `عمل تفريغ نصي قصير لأجزاء من الكلام المتبادل (Make short transcripts).`,
+          `ترميز وتصنيف التفاعل الصفي مثل نظامي COLT وFOCUS (Code the interaction).`,
+          `دراسة كيفية سير الدرس (Study the interaction).`,
+          `البحث عن أنماط وعادات متكررة في التدريس (Look for patterns).`
+        ],
+        itemsEn: [
+          `Listen to / view the tape.`,
+          `Take notes & sketch simple classroom layouts.`,
+          `Tally specific teacher or student behaviors.`,
+          `Make short transcripts of spoken parts of the lesson.`,
+          `Code the interaction using category systems (e.g., COLT, FOCUS).`,
+          `Study how the lesson proceeded.`,
+          `Look for recurring patterns or habits in teaching.`
+        ]
+      },
+      3: {
+        badge: `STEP 03`,
+        titleAr: `الخطوة الثالثة: التأمل والتفسير (الأسئلة السبعة للذات)`,
+        titleEn: `Step 3: Reflection and Interpretation (7 Self-Questions)`,
+        descAr: `في هذه المرحلة يواجه المعلم نفسه بسبعة أسئلة تأملية صريحة لتفسير الأنماط التي اكتشفها في الخطوة الثانية:`,
+        descEn: `The teacher confronts their teaching reality by asking seven candid reflective questions:`,
+        itemsAr: [
+          `هل أتيح فرصاً كافية للطلاب لتعلم الإنجليزية؟`,
+          `هل أعوق الطلاب عن تعلم الإنجليزية؟`,
+          `ما هي معتقداتي حول التدريس؟`,
+          `هل ممارساتي التدريسية متوافقة مع هذه المعتقدات؟`,
+          `هل أفعل في الصف ما أعتقد أنني أفعله حقاً؟`,
+          `هل هناك قضايا متعلقة بـ «الذات» أحتاج لمعالجتها؟`,
+          `هل أواجه «ذاتي التدريسية» بصدق؟`
+        ],
+        itemsEn: [
+          `Am I providing chances for students to learn English?`,
+          `Do I block students from learning English?`,
+          `What are my beliefs about teaching?`,
+          `Are my teaching practices consistent with these beliefs?`,
+          `Do I do what I think I do in the classroom?`,
+          `Are there any issues of self I need to address?`,
+          `Am I facing my teaching self?`
+        ]
+      },
+      4: {
+        badge: `STEP 04`,
+        titleAr: `الخطوة الرابعة: إحداث وتوليد التغييرات (ثم العودة للخطوة 1)`,
+        titleEn: `Step 4: Generate Changes (Returns to Step 1)`,
+        descAr: `بناءً على التأمل، يختار المعلم أحد أربعة مسارات مخططة للتعامل مع ممارساته، ثم تعود الدورة مجدداً إلى الخطوة الأولى لجمع عينات جديدة:`,
+        descEn: `Based on reflection, the teacher selects one of four deliberate action paths, and the cycle returns to Step 1:`,
+        itemsAr: [
+          `التخطيط لتغيير مدروس ومحسوب (Plan a calculated change).`,
+          `التخطيط لتجربة عكس العادة التدريسية المعتادة تماماً (Plan to try the opposite).`,
+          `التخطيط لتطبيق تغيير عشوائي بسيط في الأسلوب (Plan to adapt a random change).`,
+          `التخطيط عن قصد لعدم تغيير أي شيء وإبقاء الممارسة كما هي (Plan not to change anything).`
+        ],
+        itemsEn: [
+          `Plan a calculated change (specific, well-thought-out modification).`,
+          `Plan to try the opposite (reverse a usual teaching habit).`,
+          `Plan to adapt a random change (small unexpected shift in technique).`,
+          `Plan not to change anything (deliberately keep practices as they are).`
+        ]
+      }
+    };
+
+    const FACTORS_CHECKLIST = [
+      {
+        id: `f1`,
+        ar: `أخصص وقتاً منتظماً للملاحظة أو كتابة المذكرات والانتقال من همّ «البقاء اليومي» إلى التعلم المستنير.`,
+        en: `I dedicate time for observation/journaling and moving from self-survival to informed student-learning decisions.`
+      },
+      {
+        id: `f2`,
+        ar: `أتعامل مع التطوير المهني كالتزام مستمر طوال المسيرة المهنية وليس في فترة الإعداد فقط.`,
+        en: `I treat professional growth as an ongoing career-long commitment.`
+      },
+      {
+        id: `f3`,
+        ar: `أرصد المشكلات الصفية (مثل إشراك الطلاب أو بدء الدرس بسرعة) وأعمل على حلها عملياً.`,
+        en: `I recognize classroom problems and actively test solutions.`
+      },
+      {
+        id: `f4`,
+        ar: `أجرب أحياناً تقنيات جديدة أو عكس أسلوبي المعتاد بدافع الفضول والاستكشاف المحض.`,
+        en: `I practice exploration for exploration’s sake out of pure professional curiosity.`
+      },
+      {
+        id: `f5`,
+        ar: `أراجع باستمرار أساسيات تدريس EFL/ESL (إدارة الصف، الوسائل، وتدريس المهارات الأربع).`,
+        en: `I regularly review the basics of EFL/ESL teaching, classroom management, and the four skills.`
+      },
+      {
+        id: `f6`,
+        ar: `أبحث عن فرص للتطور عبر القراءة، وحضور الندوات وورش العمل، ومناقشة المعلمين.`,
+        en: `I actively seek out opportunities by reading, attending workshops/seminars, and talking with peers.`
+      },
+      {
+        id: `f7`,
+        ar: `أتعاون مع الزملاء والطلاب والإداريين للحصول على تغذية راجعة ومحفزات للأفكار الجديدة.`,
+        en: `I invite cooperation from colleagues, students, and administrators for feedback and stimulus.`
+      }
+    ];
+
+    /* 36 Curated Interactive Questions directly from the 4 source quizzes */
+    const QUIZ_QUESTIONS = [
+      // --- MODULE 01: EFL vs ESL (9 questions: 3 MCQ, 3 T/F, 3 Blank) ---
+      {
+        id: `q1`, module: `efl`, type: `mcq`,
+        promptAr: `إلى ماذا يرمز الاختصار EFL؟`,
+        promptEn: `EFL stands for:`,
+        options: [
+          { ar: `English as a First Language`, en: `English as a First Language` },
+          { ar: `English as a Foreign Language`, en: `English as a Foreign Language` },
+          { ar: `English as a Formal Language`, en: `English as a Formal Language` },
+          { ar: `English for Fluent Learners`, en: `English for Fluent Learners` }
+        ],
+        correctIdx: 1,
+        expAr: `يرمز EFL إلى English as a Foreign Language (الإنجليزية كلغة أجنبية).`,
+        expEn: `EFL stands for English as a Foreign Language.`
+      },
+      {
+        id: `q2`, module: `efl`, type: `mcq`,
+        promptAr: `أيّ مما يلي يُعد مثالاً على بيئة تدريس EFL؟`,
+        promptEn: `Which of these is an example of an EFL setting?`,
+        options: [
+          { ar: `كندا (Canada)`, en: `Canada` },
+          { ar: `أستراليا (Australia)`, en: `Australia` },
+          { ar: `فيتنام (Vietnam)`, en: `Vietnam` },
+          { ar: `الولايات المتحدة (The United States)`, en: `The United States` }
+        ],
+        correctIdx: 2,
+        expAr: `فيتنام وإيطاليا والسعودية أمثلة على أماكن لا تكون فيها الإنجليزية لغة أولى (EFL).`,
+        expEn: `Vietnam (along with Italy and Saudi Arabia) is an EFL setting where English is not the first language.`
+      },
+      {
+        id: `q3`, module: `efl`, type: `mcq`,
+        promptAr: `صف دراسي يضم طلاباً من إيطاليا واليابان وكوريا وتركيا معاً هو نموذج لبيئة:`,
+        promptEn: `A class with students from Italy, Japan, Korea and Turkey is typical of:`,
+        options: [
+          { ar: `بيئة ESL (An ESL setting)`, en: `An ESL setting` },
+          { ar: `بيئة EFL (An EFL setting)`, en: `An EFL setting` },
+          { ar: `معمل لغات فقط`, en: `A language lab only` },
+          { ar: `لا شيء مما سبق`, en: `None of the above` }
+        ],
+        correctIdx: 0,
+        expAr: `صفوف ESL تكون غير متجانسة (Heterogeneous) وتجمع طلاباً من دول كثيرة مختلفة في الصف نفسه.`,
+        expEn: `ESL classes are heterogeneous, bringing students from many different countries together.`
+      },
+      {
+        id: `q4`, module: `efl`, type: `tf`,
+        promptAr: `يتقاسم طلاب بيئة EFL غالباً خلفية ثقافية ولغوية متشابهة (متجانسين).`,
+        promptEn: `EFL student populations often share a similar background.`,
+        answer: true,
+        expAr: `صحيح؛ فطلاب EFL غالباً متجانسون (Homogeneous) مثل الطلاب الكوريين أو الألمان أو المصريين.`,
+        expEn: `True — EFL student populations are usually homogeneous.`
+      },
+      {
+        id: `q5`, module: `efl`, type: `tf`,
+        promptAr: `لم يكن للتكنولوجيا أي تأثير على تجربة طلاب EFL مع اللغة الإنجليزية.`,
+        promptEn: `Technology has had no effect on EFL students' experience of English.`,
+        answer: false,
+        expAr: `خطأ؛ فقد غيّر الإنترنت والتلفزيون الفضائي تعرض طلاب EFL للإنجليزية تدريجياً.`,
+        expEn: `False — Technology such as the Internet and satellite TV has progressively changed EFL students' exposure.`
+      },
+      {
+        id: `q6`, module: `efl`, type: `tf`,
+        promptAr: `في بيئة ESL، لا تُعد الإنجليزية وسيلة التواصل في المجتمع.`,
+        promptEn: `In the ESL setting, English is not the medium of communication.`,
+        answer: false,
+        expAr: `خطأ؛ في بيئة ESL تكون الإنجليزية هي وسيلة التواصل الأساسية في المجتمع.`,
+        expEn: `False — In the ESL setting, English IS the medium of communication in society.`
+      },
+      {
+        id: `q7`, module: `efl`, type: `blank`,
+        promptAr: `تتميز صفوف ESL بأنها ______ (متنوعة)، حيث تضم طلاباً من دول مختلفة كثيرة.`,
+        promptEn: `ESL classes are ______, with students from many different countries.`,
+        correctText: `heterogeneous`,
+        hints: [`homogeneous`, `heterogeneous`, `native`, `entrance`],
+        expAr: `الكلمة الصحيحة هي heterogeneous (غير متجانسة / متنوعة).`,
+        expEn: `The correct word is "heterogeneous".`
+      },
+      {
+        id: `q8`, module: `efl`, type: `blank`,
+        promptAr: `يدرس المراهقون في بيئة EFL لاجتياز امتحانات ______ في الإنجليزية لدخول مدارس وجامعات جيدة.`,
+        promptEn: `EFL teenagers study to pass English ______ exams to enter good high schools and universities.`,
+        correctText: `entrance`,
+        hints: [`entrance`, `global`, `native`, `fewer`],
+        expAr: `الكلمة الصحيحة هي entrance (امتحانات القبول).`,
+        expEn: `The correct word is "entrance".`
+      },
+      {
+        id: `q9`, module: `efl`, type: `blank`,
+        promptAr: `الهدف في بيئة ESL هو استعمال الإنجليزية مثل المتحدث ______ (الأصلي).`,
+        promptEn: `The aim in the ESL setting is to use English like a ______ speaker.`,
+        correctText: `native`,
+        hints: [`foreign`, `second`, `native`, `homogeneous`],
+        expAr: `الكلمة الصحيحة هي native (الناطق الأصلي).`,
+        expEn: `The correct word is "native".`
+      },
+
+      // --- MODULE 02: WAYS TO EXPLORE TEACHING (9 questions: 3 MCQ, 3 T/F, 3 Blank) ---
+      {
+        id: `q10`, module: `ways`, type: `mcq`,
+        promptAr: `يعود مفهوم التوجيه والإرشاد (Mentoring) في الأصل إلى:`,
+        promptEn: `The concept of mentoring goes back to:`,
+        options: [
+          { ar: `هاملت لشكسبير`, en: `Shakespeare's Hamlet` },
+          { ar: `ملحمة الأوديسة لهوميروس`, en: `Homer's Odyssey` },
+          { ar: `جمهورية أفلاطون`, en: `Plato's Republic` },
+          { ar: `نشأة معاهد اللغات الحديثة`, en: `Modern language institutes` }
+        ],
+        correctIdx: 1,
+        expAr: `يعود المفهوم إلى آلاف السنين في ملحمة الأوديسة لهوميروس، حيث أرشد القبطان الحكيم ابن أوديسيوس (تيليماخوس).`,
+        expEn: `Mentoring goes back thousands of years to Homer's epic poem, the Odyssey.`
+      },
+      {
+        id: `q11`, module: `ways`, type: `mcq`,
+        promptAr: `من هم المؤلفون الثلاثة الذين حددوا مزايا تعلم المعلم للغة جديدة؟`,
+        promptEn: `Who pointed out the advantages of learning another language?`,
+        options: [
+          { ar: `Bailey, Curtis, and Nunan`, en: `Bailey, Curtis, and Nunan` },
+          { ar: `Johnson and Golombek`, en: `Johnson and Golombek` },
+          { ar: `Eisenman and Thornton`, en: `Eisenman and Thornton` },
+          { ar: `Burns and Edge`, en: `Burns and Edge` }
+        ],
+        correctIdx: 0,
+        expAr: `أشار كل من Bailey وCurtis وNunan إلى الفوائد الثلاث لتعلم لغة جديدة وتقمص دور المتعلم.`,
+        expEn: `Bailey, Curtis, and Nunan pointed out the three advantages of learning another language.`
+      },
+      {
+        id: `q12`, module: `ways`, type: `mcq`,
+        promptAr: `ما الترتيب الصحيح لدورة البحث الإجرائي (Action Research)؟`,
+        promptEn: `Which is the correct order of the action research cycle?`,
+        options: [
+          { ar: `خطة، طرح مشكلة، تأمل، مشكلة جديدة`, en: `Plan, pose problem, reflect, new problem` },
+          { ar: `طرح مشكلة، تخطيط وعمل، تأمل، طرح مشكلة جديدة`, en: `Pose problem, plan and act, reflect, pose new problem` },
+          { ar: `تأمل، خطة، طرح مشكلة، عمل`, en: `Reflect, plan, pose problem, act` },
+          { ar: `طرح مشكلة جديدة، تأمل، خطة، عمل`, en: `Pose new problem, reflect, plan, act` }
+        ],
+        correctIdx: 1,
+        expAr: `يبدأ البحث الإجرائي بطرح مشكلة صفية، ثم التخطيط وتنفيذ خطة العمل، فالتأمل في النتائج، ثم طرح مشكلة جديدة.`,
+        expEn: `The cycle runs: pose problem -> plan and act -> reflect -> pose new problem.`
+      },
+      {
+        id: `q13`, module: `ways`, type: `tf`,
+        promptAr: `يُعقد مؤتمر IATEFL الدولي عادةً في دولة آسيوية.`,
+        promptEn: `IATEFL usually holds its international conference in an Asian country.`,
+        answer: false,
+        expAr: `خطأ؛ يُعقد مؤتمر IATEFL عادةً في دولة أوروبية بمشاركة معلمين من أكثر من 100 دولة.`,
+        expEn: `False — IATEFL usually holds its international conference in a European country.`
+      },
+      {
+        id: `q14`, module: `ways`, type: `tf`,
+        promptAr: `عندما نتعلم لغة أخرى، فإننا نتقمص دور المعلم.`,
+        promptEn: `When we learn another language, we assume the role of a teacher.`,
+        answer: false,
+        expAr: `خطأ؛ نتقمص دور «المتعلم» (Role of a learner) لنفهم تحديات الطلاب وفعالية طرق التدريس.`,
+        expEn: `False — We assume the role of a learner.`
+      },
+      {
+        id: `q15`, module: `ways`, type: `tf`,
+        promptAr: `تُعد كتابة المعلم عن تدريسه في دفتر مذكرات (Journal) إحدى طرق استكشاف التدريس.`,
+        promptEn: `Keeping a teacher journal is a way to explore teaching.`,
+        answer: true,
+        expAr: `صحيح؛ فكتابة المذكرات والحديث مع المعلمين والملاحظة كلها طرق لاستكشاف التدريس.`,
+        expEn: `True — Writing about teaching in a journal is a recognized way to explore teaching.`
+      },
+      {
+        id: `q16`, module: `ways`, type: `blank`,
+        promptAr: `في الملحمة الشعرية، قدّم القبطان الحكيم التوجيه لابن أوديسيوس الذي يُدعى ______.`,
+        promptEn: `In the poem, a wise old sea captain gave guidance to Odysseus's son, ______.`,
+        correctText: `Telemachus`,
+        hints: [`Telemachus`, `Odyssey`, `Johnson`, `Nunan`],
+        expAr: `اسمه Telemachus (تيليماخوس).`,
+        expEn: `The name is Telemachus.`
+      },
+      {
+        id: `q17`, module: `ways`, type: `blank`,
+        promptAr: `تُشير الباحثة كارين ______ إلى أن ملف الإنجاز يساعد المعلمين على استيعاب ما تعلموه.`,
+        promptEn: `According to Karen ______, a portfolio helps teachers make sense of what they have learned.`,
+        correctText: `Johnson`,
+        hints: [`Johnson`, `Bailey`, `Nunan`, `Arcario`],
+        expAr: `الباحثة هي Karen Johnson (كارين جونسون).`,
+        expEn: `The author is Karen Johnson.`
+      },
+      {
+        id: `q18`, module: `ways`, type: `blank`,
+        promptAr: `البحث الإجرائي هو منهج يتمحور حول طرح المشكلات ويمثل عملية ______ (دورية متكررة).`,
+        promptEn: `Action research is a ______ process centered on problem posing.`,
+        correctText: `cyclic`,
+        hints: [`cyclic`, `lockstep`, `fixed`, `corporate`],
+        expAr: `الكلمة هي cyclic (عملية دورية).`,
+        expEn: `The correct word is "cyclic".`
+      },
+
+      // --- MODULE 03: 4-STEP CYCLE, CODING & TALK (9 questions: 3 MCQ, 3 T/F, 3 Blank) ---
+      {
+        id: `q19`, module: `cycle`, type: `mcq`,
+        promptAr: `أيّ مما يلي لا يُعد جزءاً من الخطوة الثانية (تحليل التفاعل - Analyze Interaction)؟`,
+        promptEn: `Which of the following is NOT part of step 2 (Analyze Interaction)?`,
+        options: [
+          { ar: `تعديد السلوكيات (Tally behaviors)`, en: `Tally behaviors` },
+          { ar: `ترميز التفاعل (Code the interaction)`, en: `Code the interaction` },
+          { ar: `التخطيط لتغيير مدروس (Plan a calculated change)`, en: `Plan a calculated change` },
+          { ar: `البحث عن أنماط متكررة (Look for patterns)`, en: `Look for patterns` }
+        ],
+        correctIdx: 2,
+        expAr: `التخطيط لتغيير مدروس ينتمي إلى الخطوة الرابعة (Generate Changes)، وليس الخطوة الثانية.`,
+        expEn: `Planning a calculated change belongs to Step 4 (Generate Changes).`
+      },
+      {
+        id: `q20`, module: `cycle`, type: `mcq`,
+        promptAr: `ماذا يعني الاختصار FOCUS في ترميز التفاعل الصفي؟`,
+        promptEn: `FOCUS stands for:`,
+        options: [
+          { ar: `Foci on Communications Used in Settings`, en: `Foci on Communications Used in Settings` },
+          { ar: `Focus on Classroom Understanding Skills`, en: `Focus on Classroom Understanding Skills` },
+          { ar: `Foreign Observation of Classroom Students`, en: `Foreign Observation of Classroom Students` },
+          { ar: `لا شيء مما سبق`, en: `None of the above` }
+        ],
+        correctIdx: 0,
+        expAr: `FOCUS تعني Foci on Communications Used in Settings، وهي أداة لترميز نصوص التفاعل الصفي مثل COLT.`,
+        expEn: `FOCUS stands for Foci on Communications Used in Settings.`
+      },
+      {
+        id: `q21`, module: `cycle`, type: `mcq`,
+        promptAr: `الاستكشاف الخالص (Pure Exploration) هو استكشاف:`,
+        promptEn: `Pure exploration is exploration that:`,
+        options: [
+          { ar: `يركز على هدف ملاحظة محدد مسبقاً`, en: `Has a specific observation objective` },
+          { ar: `يبدأ بذهن فارغ (بدون فرضيات مسبقة)`, en: `Begins with an empty mind` },
+          { ar: `يقوم به المرشدون فقط`, en: `Is only done by mentors` },
+          { ar: `يتطلب نظام فئات صارم`, en: `Needs a category system` }
+        ],
+        correctIdx: 1,
+        expAr: `الاستكشاف الخالص لا يركز على هدف ملاحظة محدد بل يبدأ بذهن فارغ تماماً (empty mind).`,
+        expEn: `Pure exploration has no specific observation objective and begins with an empty mind.`
+      },
+      {
+        id: `q22`, module: `cycle`, type: `tf`,
+        promptAr: `بعد الخطوة الرابعة (إحداث التغييرات)، تنتهي الدورة ولا تعود إلى الخطوة الأولى.`,
+        promptEn: `After the fourth step, the cycle ends and does not return to step 1.`,
+        answer: false,
+        expAr: `خطأ؛ بعد الخطوة الرابعة تعود الدورة مجدداً إلى الخطوة الأولى لمواصلة الاستكشاف.`,
+        expEn: `False — After Step 4 (Generate Changes), the cycle returns to Step 1.`
+      },
+      {
+        id: `q23`, module: `cycle`, type: `tf`,
+        promptAr: `سؤال «هل أواجه ذاتي التدريسية؟» ينتمي إلى الخطوة الثالثة (التأمل والتفسير).`,
+        promptEn: `"Am I facing my teaching self?" is a question from step 3.`,
+        answer: true,
+        expAr: `صحيح؛ وهو السؤال السابع ضمن الأسئلة التأملية في الخطوة الثالثة.`,
+        expEn: `True — It is one of the seven reflective questions in Step 3.`
+      },
+      {
+        id: `q24`, module: `cycle`, type: `tf`,
+        promptAr: `قرار «عدم تغيير أي شيء» (Plan not to change anything) هو أحد الخيارات المتاحة في الخطوة الرابعة.`,
+        promptEn: `"Plan not to change anything" is one of the options in step 4.`,
+        answer: true,
+        expAr: `صحيح؛ يمكن للمعلم أن يقرر عن قصد إبقاء ممارساته كما هي ضمن خيارات الخطوة الرابعة.`,
+        expEn: `True — Deliberately deciding not to change anything is one of the 4 options in Step 4.`
+      },
+      {
+        id: `q25`, module: `cycle`, type: `blank`,
+        promptAr: `يرمز الحرف الأول في نظام COLT إلى ______ (Communicative Orientation of Language Teaching).`,
+        promptEn: `COLT stands for ______ Orientation of Language Teaching.`,
+        correctText: `Communicative`,
+        hints: [`Communicative`, `Classroom`, `Corporate`, `Cyclic`],
+        expAr: `الكلمة هي Communicative.`,
+        expEn: `The correct word is "Communicative".`
+      },
+      {
+        id: `q26`, module: `cycle`, type: `blank`,
+        promptAr: `لتحديد عدد الأسئلة التي تطرحها في الصف، يمكنك الاستماع للتسجيل و______ (تعديد) كل سؤال.`,
+        promptEn: `To know the number of questions you ask, you can listen to the tape and ______ each question you ask.`,
+        correctText: `tally`,
+        hints: [`tally`, `sketch`, `block`, `ignore`],
+        expAr: `الكلمة الصحيحة هي tally (عدّ / تعديد).`,
+        expEn: `The correct word is "tally".`
+      },
+      {
+        id: `q27`, module: `cycle`, type: `blank`,
+        promptAr: `يبدو أن الحديث عن التدريس بين معلمي EFL/ESL يتخذ طابع الحفاظ على ماء ______ (Face-saving nature).`,
+        promptEn: `Talking about teaching among EFL/ESL teachers seems to take on a ______-saving nature.`,
+        correctText: `face`,
+        hints: [`face`, `time`, `self`, `pure`],
+        expAr: `الكلمة الصحيحة هي face (face-saving nature).`,
+        expEn: `The correct word is "face".`
+      },
+
+      // --- MODULE 04-05: YOSHI, KATHY & 7 FACTORS (9 questions: 3 MCQ, 3 T/F, 3 Blank) ---
+      {
+        id: `q28`, module: `yoshi`, type: `mcq`,
+        promptAr: `يسير يوشي في دروسه بطريقة ______، متبعاً الكتاب المدرسي في الغالب.`,
+        promptEn: `Yoshi goes through his lessons in a _____ way, mostly following the text.`,
+        options: [
+          { ar: `مرنة (Flexible)`, en: `Flexible` },
+          { ar: `متمركزة حول المتعلم (Learner-centered)`, en: `Learner-centered` },
+          { ar: `خطوة ثابتة مقيدة (Lockstep)`, en: `Lockstep` },
+          { ar: `عفوية (Spontaneous)`, en: `Spontaneous` }
+        ],
+        correctIdx: 2,
+        expAr: `أسلوب يوشي يوصف بأنه lockstep (تقليدي ثابت يتبع الكتاب خطوة بخطوة).`,
+        expEn: `Yoshi teaches in a "lockstep" way, mostly following the textbook.`
+      },
+      {
+        id: `q29`, module: `yoshi`, type: `mcq`,
+        promptAr: `من الذي يمتلك ميزة وجود وقت مدمج في برنامجه للتطوير الذاتي؟`,
+        promptEn: `Who has an advantage regarding time built into their program for development?`,
+        options: [
+          { ar: `المعلمون على رأس العمل (In-service teachers)`, en: `In-service teachers` },
+          { ar: `مديرو الشركات`, en: `Corporate managers` },
+          { ar: `المعلمون قيد الإعداد (Pre-service teachers)`, en: `Pre-service teachers` },
+          { ar: `المعلمون المتقاعدون`, en: `Retired teachers` }
+        ],
+        correctIdx: 2,
+        expAr: `يمتلك المعلمون قيد الإعداد (Pre-service) ميزة توفر الوقت داخل برامج إعدادهم مقارنة بالمعلمين على رأس العمل.`,
+        expEn: `Pre-service teachers have an advantage because time is built into their preparation program.`
+      },
+      {
+        id: `q30`, module: `yoshi`, type: `mcq`,
+        promptAr: `تُعد تجربة أسلوب يعاكس تماماً الأسلوب الذي تحبه لمجرد رؤية ما سيحدث مثالاً على:`,
+        promptEn: `Trying an approach that is the opposite of the one you love just to see what happens is:`,
+        options: [
+          { ar: `التدريس بالخطوة الثابتة (Lockstep)`, en: `Lockstep teaching` },
+          { ar: `الاستكشاف لأجل الاستكشاف ذاته`, en: `Exploration for exploration's sake` },
+          { ar: `تجنب المشكلات`, en: `Problem avoidance` },
+          { ar: `اتباع برنامج ثابت`, en: `Following a fixed program` }
+        ],
+        correctIdx: 1,
+        expAr: `هذا يمثل العامل الرابع: التطوير يتعزز عبر الاستكشاف لأجل الاستكشاف ذاته بدافع الفضول الخالص.`,
+        expEn: `That illustrates the fourth factor: exploration for exploration's sake.`
+      },
+      {
+        id: `q31`, module: `yoshi`, type: `tf`,
+        promptAr: `في بيئة الشركات التي يدرّس فيها يوشي، تأتي واجبات اللغة الإنجليزية قبل واجبات العمل.`,
+        promptEn: `In Yoshi's corporate setting, English homework comes before students' business duties.`,
+        answer: false,
+        expAr: `خطأ؛ تأتي واجبات العمل قبل دروس الإنجليزية والواجبات المنزلية، والحضور غير إلزامي.`,
+        expEn: `False — Students' business duties come before English classes and homework.`
+      },
+      {
+        id: `q32`, module: `yoshi`, type: `tf`,
+        promptAr: `يجب أن يحدث استكشاف المعلم فقط عند محاولة حل مشكلة صفية محددة.`,
+        promptEn: `Teacher exploration should only happen when trying to solve a specific classroom problem.`,
+        answer: false,
+        expAr: `خطأ؛ يمكن الاستكشاف بدافع الاهتمام الخالص (Exploration for exploration's sake) وليس لحل المشكلات فقط.`,
+        expEn: `False — Teachers can explore purely for exploration's sake, not only to solve problems.`
+      },
+      {
+        id: `q33`, module: `yoshi`, type: `tf`,
+        promptAr: `بدون تعاون الآخرين، يكون التطوير الذاتي للمعلم صعباً جداً.`,
+        promptEn: `Without the cooperation of others, self-development is very difficult.`,
+        answer: true,
+        expAr: `صحيح؛ لأن غياب الآخرين يعني غياب مصدر التغذية الراجعة (Feedback) ومحفز الأفكار (Stimulus).`,
+        expEn: `True — Without others, there is neither a source of feedback nor a stimulus for ideas.`
+      },
+      {
+        id: `q34`, module: `yoshi`, type: `blank`,
+        promptAr: `يتبع يوشي برنامجاً ثابتاً ويشعر بـ ______ (الأمان) مع الكتاب المدرسي.`,
+        promptEn: `Yoshi follows a fixed program and feels ______ with the textbook.`,
+        correctText: `secure`,
+        hints: [`secure`, `corporate`, `ongoing`, `Japanese`],
+        expAr: `الكلمة الصحيحة هي secure (يشعر بالأمان).`,
+        expEn: `The correct word is "secure".`
+      },
+      {
+        id: `q35`, module: `yoshi`, type: `blank`,
+        promptAr: `خارج الصف، من المرجح أن يتحدث يوشي اللغة ______ مع طلابه.`,
+        promptEn: `Outside class, Yoshi likely speaks ______ with his students.`,
+        correctText: `Japanese`,
+        hints: [`Japanese`, `Spanish`, `Arabic`, `Attendance`],
+        expAr: `الكلمة الصحيحة هي Japanese (اليابانية).`,
+        expEn: `The correct word is "Japanese".`
+      },
+      {
+        id: `q36`, module: `yoshi`, type: `blank`,
+        promptAr: `يقدم الإداريون والطلاب والمعلمون والأصدقاء التغذية الراجعة و______ (محفزاً) للأفكار.`,
+        promptEn: `Administrators, students, teachers, and friends provide feedback and a ______ for ideas.`,
+        correctText: `stimulus`,
+        hints: [`stimulus`, `basics`, `journal`, `attendance`],
+        expAr: `الكلمة الصحيحة هي stimulus (محفز للأفكار).`,
+        expEn: `The correct word is "stimulus".`
+      }
+    ];
+
+    /*
+       APPLICATION STATE (Persisted via notebookAppApi)
+       */
+    let appState = {
+      langMode: `both`,
+      scenarioIdx: 0,
+      cycleStep: 1,
+      readModules: [],
+      checklistDone: [],
+      quizAnswers: {},
+      filterTopic: `all`,
+      filterType: `all`
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.langMode === `ar` || saved.langMode === `en` || saved.langMode === `both`) {
+        appState.langMode = saved.langMode;
+      }
+      if (typeof saved.scenarioIdx === `number` && saved.scenarioIdx >= 0 && saved.scenarioIdx < SCENARIOS.length) {
+        appState.scenarioIdx = saved.scenarioIdx;
+      }
+      if (typeof saved.cycleStep === `number` && saved.cycleStep >= 1 && saved.cycleStep <= 4) {
+        appState.cycleStep = saved.cycleStep;
+      }
+      if (Array.isArray(saved.readModules)) appState.readModules = saved.readModules;
+      if (Array.isArray(saved.checklistDone)) appState.checklistDone = saved.checklistDone;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+      if (typeof saved.filterTopic === `string`) appState.filterTopic = saved.filterTopic;
+      if (typeof saved.filterType === `string`) appState.filterType = saved.filterType;
+    }
+
+    /*
+       HOISTED INTERACTION HANDLERS
+       */
+    function setLangMode(mode) {
+      appState.langMode = mode;
+      applyLangModeUI();
+      persistState();
+    }
+
+    function applyLangModeUI() {
+      const body = document.body;
+      if (body) body.setAttribute(`data-lang-mode`, appState.langMode);
+
+      const map = { ar: `btn-lang-ar`, en: `btn-lang-en`, both: `btn-lang-both` };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.classList.toggle(`active`, k === appState.langMode);
+      });
+
+      const readout = document.getElementById(`header-mode-readout`);
+      if (readout) {
+        if (appState.langMode === `ar`) readout.textContent = `MODE: ARABIC ONLY (CAIRO)`;
+        else if (appState.langMode === `en`) readout.textContent = `MODE: ENGLISH ONLY (GEORGIA)`;
+        else readout.textContent = `MODE: BILINGUAL (AR + EN)`;
+      }
+    }
+
+    function printStudyGuide() {
+      window.print();
+    }
+
+    function toggleModuleRead(modId) {
+      const idx = appState.readModules.indexOf(modId);
+      if (idx === -1) appState.readModules.push(modId);
+      else appState.readModules.splice(idx, 1);
+      renderModuleReadButtons();
+      persistState();
+    }
+
+    function renderModuleReadButtons() {
+      [`m1`, `m2`, `m3`, `m4`, `m5`].forEach(m => {
+        const btn = document.getElementById(`mark-btn-${m}`);
+        const isDone = appState.readModules.includes(m);
+        if (btn) {
+          btn.classList.toggle(`done`, isDone);
+          btn.innerHTML = isDone
+            ? `<span class="lang-ar">✓ تمت المراجعة</span><span class="lang-en">✓ Reviewed</span>`
+            : `<span class="lang-ar">تحديد كمقروء</span><span class="lang-en">Mark as Reviewed</span>`;
+        }
+      });
+      const countAr = document.getElementById(`read-count-ar`);
+      const countEn = document.getElementById(`read-count-en`);
+      if (countAr) countAr.textContent = String(appState.readModules.length);
+      if (countEn) countEn.textContent = String(appState.readModules.length);
+    }
+
+    function selectScenario(idx) {
+      appState.scenarioIdx = idx;
+      renderScenario();
+      persistState();
+    }
+
+    function renderScenario() {
+      SCENARIOS.forEach((_, i) => {
+        const btn = document.getElementById(`scen-btn-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === appState.scenarioIdx);
+      });
+      const s = SCENARIOS[appState.scenarioIdx];
+      const out = document.getElementById(`scenario-output`);
+      if (!out || !s) return;
+
+      const badgeClass = s.type === `EFL` ? `badge-efl` : `badge-esl`;
+      out.innerHTML = `
+        <div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="${badgeClass}">${s.type} SETTING</span>
+            <strong style="font-size:1.05rem;">
+              <span class="lang-ar">${s.titleAr}</span>
+              <span class="lang-en">${s.titleEn}</span>
+            </strong>
+          </div>
+          <ul class="substep-list" style="margin-top:0;">
+            <li>
+              <span class="lang-ar"><strong>المكان:</strong> ${s.settingAr}</span>
+              <span class="lang-en lang-en-block"><strong>Setting:</strong> ${s.settingEn}</span>
+            </li>
+            <li>
+              <span class="lang-ar"><strong>الطلاب:</strong> ${s.popAr}</span>
+              <span class="lang-en lang-en-block"><strong>Students:</strong> ${s.popEn}</span>
+            </li>
+            <li>
+              <span class="lang-ar"><strong>الأهداف:</strong> ${s.aimAr}</span>
+              <span class="lang-en lang-en-block"><strong>Aims:</strong> ${s.aimEn}</span>
+            </li>
+          </ul>
+        </div>
+        <div class="meter-group">
+          <div class="meter-row">
+            <div class="meter-label">
+              <span><span class="lang-ar">فرص الاستخدام خارج الصف</span><span class="lang-en">Outside-Class Exposure</span></span>
+              <span>${s.exposurePct}%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${s.exposurePct}%;"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label">
+              <span><span class="lang-ar">تجانس الخلفية الطلابية</span><span class="lang-en">Student Homogeneity</span></span>
+              <span>${s.homogeneityPct}%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill gold" style="width:${s.homogeneityPct}%;"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label">
+              <span><span class="lang-ar">التركيز على اختبارات القبول</span><span class="lang-en">Entrance Exam Orientation</span></span>
+              <span>${s.examFocusPct}%</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill green" style="width:${s.examFocusPct}%;"></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCycleStep(stepNum) {
+      appState.cycleStep = stepNum;
+      renderCycleStep();
+      persistState();
+    }
+
+    function renderCycleStep() {
+      [1, 2, 3, 4].forEach(n => {
+        const svgNode = document.getElementById(`svg-step-${n}`);
+        const tabBtn = document.getElementById(`tab-step-${n}`);
+        if (svgNode) svgNode.classList.toggle(`active`, n === appState.cycleStep);
+        if (tabBtn) tabBtn.classList.toggle(`active`, n === appState.cycleStep);
+      });
+
+      const data = CYCLE_STEPS[appState.cycleStep];
+      const box = document.getElementById(`cycle-detail-box`);
+      if (!box || !data) return;
+
+      const arItems = data.itemsAr.map(t => `<li>${t}</li>`).join(``);
+      const enItems = data.itemsEn.map(t => `<li>${t}</li>`).join(``);
+
+      box.innerHTML = `
+        <div style="margin-bottom:var(--space-sm);">
+          <span class="index-badge">${data.badge}</span>
+        </div>
+        <h4 style="margin:0 0 var(--space-xs) 0; font-size:1.12rem;">
+          <span class="lang-ar">${data.titleAr}</span>
+          <span class="lang-en lang-en-block">${data.titleEn}</span>
+        </h4>
+        <p style="margin:0 0 var(--space-sm) 0; color:var(--on-surface-variant); font-size:0.95rem;">
+          <span class="lang-ar">${data.descAr}</span>
+          <span class="lang-en lang-en-block">${data.descEn}</span>
+        </p>
+        <div class="lang-ar"><ul class="substep-list">${arItems}</ul></div>
+        <div class="lang-en lang-en-block" style="margin-top:var(--space-sm);"><ul class="substep-list">${enItems}</ul></div>
+      `;
+    }
+
+    function toggleFactorCheck(id) {
+      const idx = appState.checklistDone.indexOf(id);
+      if (idx === -1) appState.checklistDone.push(id);
+      else appState.checklistDone.splice(idx, 1);
+      renderFactorsChecklist();
+      persistState();
+    }
+
+    function renderFactorsChecklist() {
+      const container = document.getElementById(`factors-checklist`);
+      const pill = document.getElementById(`checklist-score-pill`);
+      if (pill) pill.textContent = `${appState.checklistDone.length} / ${FACTORS_CHECKLIST.length}`;
+      if (!container) return;
+
+      container.innerHTML = FACTORS_CHECKLIST.map((item, i) => {
+        const checked = appState.checklistDone.includes(item.id) ? `checked` : ``;
+        return `
+          <label class="factor-check-row" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${checked} onchange="toggleFactorCheck('${item.id}')">
+            <div>
+              <span class="index-badge" style="margin-inline-end:var(--space-xs);">0${i + 1}</span>
+              <span class="lang-ar">${item.ar}</span>
+              <span class="lang-en lang-en-block" style="display:block; margin-top:0.2rem; color:var(--on-surface-variant); font-size:0.92rem;">${item.en}</span>
+            </div>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    /*
+       QUIZ ENGINE
+       */
+    function updateQuizFilters() {
+      const tSel = document.getElementById(`filter-topic`);
+      const ySel = document.getElementById(`filter-type`);
+      if (tSel) appState.filterTopic = tSel.value;
+      if (ySel) appState.filterType = ySel.value;
+      renderQuiz();
+      persistState();
+    }
+
+    function answerMcq(qId, idx) {
+      const q = QUIZ_QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      appState.quizAnswers[qId] = { val: idx, isCorrect: idx === q.correctIdx };
+      renderQuiz();
+      persistState();
+    }
+
+    function answerTf(qId, boolVal) {
+      const q = QUIZ_QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      appState.quizAnswers[qId] = { val: boolVal, isCorrect: boolVal === q.answer };
+      renderQuiz();
+      persistState();
+    }
+
+    function fillBlankChip(qId, word) {
+      const inp = document.getElementById(`blank-inp-${qId}`);
+      if (inp) inp.value = word;
+      checkBlankAnswer(qId);
+    }
+
+    function checkBlankAnswer(qId) {
+      const q = QUIZ_QUESTIONS.find(x => x.id === qId);
+      const inp = document.getElementById(`blank-inp-${qId}`);
+      if (!q || !inp) return;
+      const userVal = inp.value.trim();
+      if (!userVal) return;
+      const isCorrect = userVal.toLowerCase() === q.correctText.toLowerCase();
+      appState.quizAnswers[qId] = { val: userVal, isCorrect: isCorrect };
+      renderQuiz();
+      persistState();
+    }
+
+    function handleBlankKey(event, qId) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        checkBlankAnswer(qId);
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span class="lang-ar">اضغط مجدداً لتأكيد المسح</span><span class="lang-en">Click again to confirm reset</span>`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<span class="lang-ar">إعادة ضبط الاختبار</span><span class="lang-en">Reset Quiz</span>`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuizStats() {
+      const total = QUIZ_QUESTIONS.length;
+      const answeredIds = Object.keys(appState.quizAnswers);
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter(id => appState.quizAnswers[id] && appState.quizAnswers[id].isCorrect).length;
+      const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const sEl = document.getElementById(`q-stat-score`);
+      const aEl = document.getElementById(`q-stat-answered`);
+      const pEl = document.getElementById(`q-stat-accuracy`);
+      if (sEl) sEl.textContent = `${correctCount} / ${total}`;
+      if (aEl) aEl.textContent = `${answeredCount} / ${total}`;
+      if (pEl) pEl.textContent = `${acc}%`;
+    }
+
+    function renderQuiz() {
+      const tSel = document.getElementById(`filter-topic`);
+      const ySel = document.getElementById(`filter-type`);
+      if (tSel) tSel.value = appState.filterTopic;
+      if (ySel) ySel.value = appState.filterType;
+
+      renderQuizStats();
+
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const filtered = QUIZ_QUESTIONS.filter(q => {
+        const matchTopic = appState.filterTopic === `all` || q.module === appState.filterTopic;
+        const matchType = appState.filterType === `all` || q.type === appState.filterType;
+        return matchTopic && matchType;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="q-card">
+            <p style="margin:0; font-weight:700;">
+              <span class="lang-ar">لا توجد أسئلة مطابقة للتصفية الحالية. اختر تصفية أخرى لعرض الأسئلة.</span>
+              <span class="lang-en">No questions match this filter combination. Please adjust the filters above.</span>
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, index) => {
+        const ans = appState.quizAnswers[q.id];
+        const cardState = ans ? (ans.isCorrect ? `correct` : `incorrect`) : ``;
+        const typeLabel = q.type === `mcq` ? `MCQ` : (q.type === `tf` ? `TRUE / FALSE` : `FILL IN THE BLANK`);
+        const modLabel = q.module === `efl` ? `01 · EFL/ESL` : (q.module === `ways` ? `02 · WAYS` : (q.module === `cycle` ? `03 · CYCLE` : `04–05 · CASE & FACTORS`));
+
+        let bodyHtml = ``;
+        if (q.type === `mcq`) {
+          const letters = [`A`, `B`, `C`, `D`];
+          bodyHtml = `<div class="q-options">` + q.options.map((opt, oi) => {
+            let cls = `opt-btn`;
+            if (ans) {
+              if (oi === q.correctIdx) cls += ` reveal-correct`;
+              if (ans.val === oi) cls += ans.isCorrect ? ` selected-correct` : ` selected-wrong`;
+            }
+            return `
+              <button type="button" class="${cls}" onclick="answerMcq('${q.id}', ${oi})">
+                <span class="index-badge">${letters[oi]}</span>
+                <span>
+                  <span class="lang-ar">${opt.ar}</span>
+                  <span class="lang-en" style="display:block; font-size:0.9rem;">${opt.en}</span>
+                </span>
+              </button>
+            `;
+          }).join(``) + `</div>`;
+        } else if (q.type === `tf`) {
+          const tCls = ans ? (q.answer === true ? `reveal-correct` : ``) + (ans.val === true ? (ans.isCorrect ? ` selected-correct` : ` selected-wrong`) : ``) : ``;
+          const fCls = ans ? (q.answer === false ? `reveal-correct` : ``) + (ans.val === false ? (ans.isCorrect ? ` selected-correct` : ` selected-wrong`) : ``) : ``;
+          bodyHtml = `
+            <div class="q-options">
+              <button type="button" class="opt-btn ${tCls}" onclick="answerTf('${q.id}', true)">
+                <span class="index-badge">T</span>
+                <span><span class="lang-ar">صح (True)</span><span class="lang-en">True</span></span>
+              </button>
+              <button type="button" class="opt-btn ${fCls}" onclick="answerTf('${q.id}', false)">
+                <span class="index-badge">F</span>
+                <span><span class="lang-ar">خطأ (False)</span><span class="lang-en">False</span></span>
+              </button>
+            </div>
+          `;
+        } else {
+          const valStr = ans ? ans.val : ``;
+          const chipsHtml = q.hints.map(h => `
+            <button type="button" class="chip-btn" style="min-height:36px; font-family:var(--font-en);" onclick="fillBlankChip('${q.id}', '${h}')">${h}</button>
+          `).join(``);
+          bodyHtml = `
+            <div class="blank-row">
+              <div class="blank-input-wrap">
+                <label for="blank-inp-${q.id}">
+                  <span class="lang-ar">اكتب الكلمة الإنجليزية الناقصة أو اختر من الكلمات المساعدة:</span>
+                  <span class="lang-en">Type the missing English word or click a word chip:</span>
+                </label>
+                <input type="text" id="blank-inp-${q.id}" class="blank-input" value="${valStr}" placeholder="e.g. ${q.hints[0]}" onkeydown="handleBlankKey(event, '${q.id}')">
+              </div>
+              <button type="button" class="btn-primary" onclick="checkBlankAnswer('${q.id}')">
+                <span class="lang-ar">تحقق</span>
+                <span class="lang-en">Check</span>
+              </button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+              ${chipsHtml}
+            </div>
+          `;
+        }
+
+        let feedbackHtml = ``;
+        if (ans) {
+          const fbCls = ans.isCorrect ? `ok` : `bad`;
+          const statusAr = ans.isCorrect ? `إجابة صحيحة!` : `إجابة غير دقيقة.`;
+          const statusEn = ans.isCorrect ? `Correct!` : `Not quite.`;
+          feedbackHtml = `
+            <div class="q-feedback ${fbCls}">
+              <span class="lang-ar"><strong>${statusAr}</strong> ${q.expAr}</span>
+              <span class="lang-en lang-en-block" style="display:block; margin-top:0.2rem;"><strong>${statusEn}</strong> ${q.expEn}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="q-card ${cardState}">
+            <div class="q-meta">
+              <span class="q-tag">${modLabel} · #${index + 1}</span>
+              <span class="q-tag">${typeLabel}</span>
+            </div>
+            <p class="q-prompt">
+              <span class="lang-ar">${q.promptAr}</span>
+              <span class="lang-en lang-en-block" style="display:block; margin-top:0.25rem; color:var(--secondary);">${q.promptEn}</span>
+            </p>
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /*
+       INITIALIZATION
+       */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (e) {
+          /* ignore load error */
+        }
+      }
+
+      applyLangModeUI();
+      renderModuleReadButtons();
+      renderScenario();
+      renderCycleStep();
+      renderFactorsChecklist();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
